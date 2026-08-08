@@ -1,0 +1,294 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Antariksh Drishti - Space Vision for Air Quality</title>
+    
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&family=Orbitron:wght@400;700;900&display=swap" rel="stylesheet" />
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" />
+    <link rel="stylesheet" href="css/style.css" />
+    <link rel="stylesheet" href="css/responsive.css" />
+</head>
+<body>
+    <!-- ===== COSMIC BACKGROUND PARTICLES ===== -->
+    <div id="particles-container"></div>
+
+    <!-- ===== NAVIGATION ===== -->
+    <nav class="navbar glass">
+        <div class="container">
+            <div class="nav-brand">
+                <div class="logo-orbit">
+                    <svg width="40" height="40" viewBox="0 0 40 40" fill="none">
+                        <circle cx="20" cy="20" r="18" stroke="url(#logoGrad)" stroke-width="2"/>
+                        <circle cx="20" cy="20" r="8" fill="url(#logoGrad)"/>
+                        <path d="M20 4 L24 14 L14 14 L20 4Z" fill="white" opacity="0.9"/>
+                        <defs>
+                            <linearGradient id="logoGrad" x1="0" y1="0" x2="40" y2="40">
+                                <stop offset="0%" stop-color="#0EA5E9"/>
+                                <stop offset="100%" stop-color="#10B981"/>
+                            </linearGradient>
+                        </defs>
+                    </svg>
+                </div>
+                <span>Antariksh <span class="highlight-text">Drishti</span></span>
+            </div>
+            <ul class="nav-menu">
+                <li><a href="index.html" class="active">Home</a></li>
+                <li><a href="dashboard.html">Dashboard</a></li>
+                <li><a href="hchoanalysis.html">HCHO Analysis</a></li>
+                <li><a href="about.html">About</a></li>
+            </ul>
+            <div class="nav-cta">
+                <a href="dashboard.html" class="btn-glow">
+                    <i class="fas fa-satellite-dish"></i> Live Data
+                </a>
+            </div>
+            <div class="hamburger">
+                <span></span><span></span><span></span>
+            </div>
+        </div>
+    </nav>
+
+    <!-- ===== HERO SECTION ===== -->
+    <section class="hero cosmic">
+        <div class="hero-orbital-rings">
+            <div class="ring ring-1"></div>
+            <div class="ring ring-2"></div>
+            <div class="ring ring-3"></div>
+        </div>
+        <div class="container">
+            <div class="hero-grid">
+                <div class="hero-content">
+                    <div class="hero-tag">
+                        <span class="tag-dot"></span>
+                        <span>🛰️ ISRO & NCAP Initiative 2026</span>
+                    </div>
+                    <h1>
+                        <span class="gradient-text">Antariksh Drishti</span><br />
+                        <span>Mapping India's</span><br />
+                        <span class="highlight-glitch">Air Quality</span>
+                    </h1>
+                    <p class="hero-description">
+                        Leveraging satellite technology and artificial intelligence to monitor<br />
+                        air quality and identify pollution sources across the nation
+                    </p>
+                    <div class="hero-actions">
+                        <a href="dashboard.html" class="btn-primary-cosmic">
+                            <i class="fas fa-rocket"></i> Launch Dashboard
+                        </a>
+                        <a href="hchoanalysis.html" class="btn-outline-cosmic">
+                            <i class="fas fa-fire"></i> Explore Hotspots
+                        </a>
+                    </div>
+                    <div class="hero-stats">
+                        <div class="hero-stat">
+                            <span class="stat-number-sm">1.7M+</span>
+                            <span class="stat-label">Annual deaths</span>
+                        </div>
+                        <div class="hero-stat">
+                            <span class="stat-number-sm">100km</span>
+                            <span class="stat-label">From monitors</span>
+                        </div>
+                        <div class="hero-stat">
+                            <span class="stat-number-sm">40%</span>
+                            <span class="stat-label">NCAP target</span>
+                        </div>
+                    </div>
+                </div>
+                <div class="hero-visual">
+                    <div class="satellite-card glass">
+                        <div class="satellite-antenna">
+                            <span class="signal-wave"></span>
+                            <span class="signal-wave"></span>
+                            <span class="signal-wave"></span>
+                        </div>
+                        <div class="card-header">
+                            <span>🛰️ Live Telemetry</span>
+                            <span class="live-badge">● LIVE</span>
+                        </div>
+                        <div class="telemetry-data">
+                            <div class="telemetry-item">
+                                <span class="label">Delhi AQI</span>
+                                <span class="value danger pulse-text">376</span>
+                                <span class="status">Hazardous</span>
+                            </div>
+                            <div class="telemetry-item">
+                                <span class="label">Mumbai AQI</span>
+                                <span class="value warning">156</span>
+                                <span class="status">Unhealthy</span>
+                            </div>
+                            <div class="telemetry-item">
+                                <span class="label">Bengaluru AQI</span>
+                                <span class="value success">89</span>
+                                <span class="status">Moderate</span>
+                            </div>
+                            <div class="telemetry-item">
+                                <span class="label">Kolkata AQI</span>
+                                <span class="value warning">178</span>
+                                <span class="status">Unhealthy</span>
+                            </div>
+                        </div>
+                        <div class="telemetry-footer">
+                            <span>🔄 Data sync: Real-time</span>
+                            <span class="trend-up"><i class="fas fa-arrow-up"></i> +12%</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ===== LIVE STATUS BAR ===== -->
+    <section class="live-status cosmic-bar">
+        <div class="container">
+            <div class="live-status-content">
+                <div class="live-indicator">
+                    <span class="pulse-dot"></span>
+                    <span>LIVE SPACE FEED</span>
+                </div>
+                <div class="live-data">
+                    <div class="live-item">
+                        <span class="label">Delhi AQI</span>
+                        <span class="value" id="liveAQI">376</span>
+                        <span class="status">Hazardous</span>
+                    </div>
+                    <div class="live-item">
+                        <span class="label">Worst City</span>
+                        <span class="value" id="liveCity">Delhi</span>
+                    </div>
+                    <div class="live-item">
+                        <span class="label">Trend</span>
+                        <span class="value" id="trendStatus">Worsening</span>
+                    </div>
+                    <div class="live-item">
+                        <span class="label">Active Fires</span>
+                        <span class="value" id="liveFires">234</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ===== OBJECTIVES ===== -->
+    <section class="objectives cosmic-section">
+        <div class="container">
+            <div class="section-label glow">
+                <span>Mission Objectives</span>
+            </div>
+            <h2 class="section-title gradient-text">Our Space Vision</h2>
+            <p class="section-subtitle">
+                Addressing India's air quality crisis through satellite technology and artificial intelligence
+            </p>
+            <div class="objectives-grid">
+                <div class="objective-card glass-card">
+                    <div class="card-icon cosmic-icon">
+                        <i class="fas fa-satellite"></i>
+                    </div>
+                    <h3>Surface AQI Development</h3>
+                    <p>Generate spatial maps of air quality index over India using satellite data and deep learning models</p>
+                    <a href="dashboard.html" class="card-link">Explore →</a>
+                </div>
+                <div class="objective-card glass-card primary-glow">
+                    <div class="card-icon cosmic-icon">
+                        <i class="fas fa-map-marked-alt"></i>
+                    </div>
+                    <h3>HCHO Hotspot Mapping</h3>
+                    <p>High-resolution maps of formaldehyde concentrations during biomass burning seasons</p>
+                    <a href="hchoanalysis.html" class="card-link">Explore →</a>
+                </div>
+                <div class="objective-card glass-card">
+                    <div class="card-icon cosmic-icon">
+                        <i class="fas fa-burn"></i>
+                    </div>
+                    <h3>Source Identification</h3>
+                    <p>Identify major source regions like the Indo-Gangetic Plain and forest fire zones</p>
+                    <a href="hchoanalysis.html" class="card-link">Explore →</a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ===== TECH STACK ===== -->
+    <section class="tech-stack cosmic-section">
+        <div class="container">
+            <div class="section-label glow">
+                <span>Technology Constellation</span>
+            </div>
+            <h2 class="section-title gradient-text">Tools & Technologies</h2>
+            <div class="tech-grid">
+                <div class="tech-item glass">
+                    <i class="fab fa-python"></i>
+                    <span>Python</span>
+                </div>
+                <div class="tech-item glass">
+                    <i class="fas fa-cloud"></i>
+                    <span>Google Earth Engine</span>
+                </div>
+                <div class="tech-item glass">
+                    <i class="fas fa-brain"></i>
+                    <span>CNN-LSTM</span>
+                </div>
+                <div class="tech-item glass">
+                    <i class="fas fa-satellite"></i>
+                    <span>Sentinel-5P</span>
+                </div>
+                <div class="tech-item glass">
+                    <i class="fas fa-fire"></i>
+                    <span>NASA FIRMS</span>
+                </div>
+                <div class="tech-item glass">
+                    <i class="fas fa-database"></i>
+                    <span>INSAT-3D</span>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ===== FOOTER ===== -->
+    <footer class="cosmic-footer">
+        <div class="container">
+            <div class="footer-grid">
+                <div class="footer-brand">
+                    <h3>🛰️ Antariksh Drishti</h3>
+                    <p>Space Vision for a cleaner tomorrow. Developing surface AQI and identifying HCHO hotspots using satellite data and AI</p>
+                    <div class="footer-social">
+                        <a href="#" class="glass"><i class="fab fa-github"></i></a>
+                        <a href="#" class="glass"><i class="fab fa-twitter"></i></a>
+                        <a href="#" class="glass"><i class="fab fa-linkedin-in"></i></a>
+                    </div>
+                </div>
+                <div class="footer-links">
+                    <h4>Quick Links</h4>
+                    <a href="index.html">Home</a>
+                    <a href="dashboard.html">AQI Dashboard</a>
+                    <a href="hchoanalysis.html">HCHO Analysis</a>
+                    <a href="about.html">About</a>
+                </div>
+                <div class="footer-links">
+                    <h4>Data Sources</h4>
+                    <a href="#">INSAT-3D</a>
+                    <a href="#">Sentinel-5P</a>
+                    <a href="#">CPCB</a>
+                    <a href="#">NASA FIRMS</a>
+                </div>
+                <div class="footer-links">
+                    <h4>Partners</h4>
+                    <a href="#">ISRO</a>
+                    <a href="#">NCAP</a>
+                    <a href="#">SDG 11.6</a>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>© 2026 Antariksh Drishti • Built for MUJ IIC Hackathon</p>
+                <p class="cosmic-quote">"From Space to Earth, for a cleaner future"</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- ===== JAVASCRIPT ===== -->
+    <script src="js/particles.js"></script>
+    <script src="js/mockdata.js"></script>
+    <script src="js/main.js"></script>
+</body>
+</html>

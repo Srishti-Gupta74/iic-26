@@ -1,0 +1,140 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>AQI Dashboard - Antariksh Drishti</title>
+    
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet" />
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" />
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.css" />
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    
+    <link rel="stylesheet" href="css/style.css" />
+    <link rel="stylesheet" href="css/dashboard.css" />
+</head>
+<body>
+    <!-- Navigation -->
+    <nav class="navbar glass">
+        <div class="container">
+            <div class="nav-brand">
+                <div class="logo-orbit">
+                    <svg width="40" height="40" viewBox="0 0 40 40" fill="none">
+                        <circle cx="20" cy="20" r="18" stroke="url(#logoGrad)" stroke-width="2"/>
+                        <circle cx="20" cy="20" r="8" fill="url(#logoGrad)"/>
+                        <path d="M20 4 L24 14 L14 14 L20 4Z" fill="white" opacity="0.9"/>
+                        <defs>
+                            <linearGradient id="logoGrad" x1="0" y1="0" x2="40" y2="40">
+                                <stop offset="0%" stop-color="#0EA5E9"/>
+                                <stop offset="100%" stop-color="#10B981"/>
+                            </linearGradient>
+                        </defs>
+                    </svg>
+                </div>
+                <span>Antariksh <span class="highlight-text">Drishti</span></span>
+            </div>
+            <ul class="nav-menu">
+                <li><a href="index.html">Home</a></li>
+                <li><a href="dashboard.html" class="active">Dashboard</a></li>
+                <li><a href="hchoanalysis.html">HCHO Analysis</a></li>
+                <li><a href="about.html">About</a></li>
+            </ul>
+            <div class="nav-cta">
+                <a href="#" class="btn-glow" onclick="refreshData()">
+                    <i class="fas fa-sync"></i> Refresh
+                </a>
+            </div>
+            <div class="hamburger">
+                <span></span><span></span><span></span>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Dashboard -->
+    <section class="dashboard">
+        <div class="container">
+            <div class="dashboard-header">
+                <div>
+                    <h1>Air Quality Dashboard</h1>
+                    <p>Real-time AQI monitoring across India</p>
+                </div>
+                <div class="filters">
+                    <select id="regionFilter">
+                        <option>All India</option>
+                        <option>North India</option>
+                        <option>South India</option>
+                        <option>East India</option>
+                        <option>West India</option>
+                    </select>
+                    <input type="date" id="dateFilter" />
+                </div>
+            </div>
+
+            <!-- Stats Cards -->
+            <div class="stats-grid">
+                <div class="stat-card glass">
+                    <div class="stat-icon green"><i class="fas fa-chart-bar"></i></div>
+                    <h3>Average AQI</h3>
+                    <div class="stat-value" id="avgAQI">--</div>
+                    <span class="trend">Loading...</span>
+                </div>
+                <div class="stat-card glass">
+                    <div class="stat-icon red"><i class="fas fa-exclamation-triangle"></i></div>
+                    <h3>Most Affected</h3>
+                    <div class="stat-value" id="worstCity">--</div>
+                    <span id="worstAQI">--</span>
+                </div>
+                <div class="stat-card glass">
+                    <div class="stat-icon blue"><i class="fas fa-microscope"></i></div>
+                    <h3>Worst Pollutant</h3>
+                    <div class="stat-value" id="worstPollutant">--</div>
+                    <span>PM2.5</span>
+                </div>
+                <div class="stat-card glass">
+                    <div class="stat-icon purple"><i class="fas fa-map-pin"></i></div>
+                    <h3>Active Stations</h3>
+                    <div class="stat-value">789</div>
+                    <span>Across India</span>
+                </div>
+            </div>
+
+            <!-- Charts -->
+            <div class="charts-grid">
+                <div class="chart-card glass">
+                    <h3>AQI Trend - Last 7 Days</h3>
+                    <canvas id="aqiTrendChart"></canvas>
+                </div>
+                <div class="chart-card glass">
+                    <h3>Pollutant Composition</h3>
+                    <canvas id="pollutantChart"></canvas>
+                </div>
+            </div>
+
+            <!-- City List -->
+            <div class="city-list-container glass">
+                <h3><i class="fas fa-ranking-star"></i> City-wise AQI Rankings</h3>
+                <div id="cityList"></div>
+            </div>
+
+            <!-- Map -->
+            <div class="map-container glass">
+                <h3><i class="fas fa-map"></i> Interactive AQI Map</h3>
+                <div id="map"></div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="cosmic-footer">
+        <div class="container">
+            <div class="footer-bottom">
+                <p>&copy; 2026 Antariksh Drishti. Data updated in real-time.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.js"></script>
+    <script src="js/mockdata.js"></script>
+    <script src="js/dashboard.js"></script>
+</body>
+</html>
