@@ -25,7 +25,7 @@ echo "Starting backend  (FastAPI)  → http://127.0.0.1:8000"
 ( cd "$ROOT/backend" && exec uvicorn iic_backend.main:app --app-dir src --reload --port 8000 ) &
 PIDS+=("$!")
 
-echo "Starting frontend (Vite + React) → http://localhost:5173"
+echo "Starting frontend (Next.js)  → http://localhost:3000"
 ( cd "$ROOT/frontend" && exec npm run dev ) &
 PIDS+=("$!")
 

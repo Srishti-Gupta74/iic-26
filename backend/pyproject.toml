@@ -1,7 +1,7 @@
 [project]
 name = "iic-backend"
 version = "0.1.0"
-description = "Add your description here"
+description = "Antariksh Drishti — FastAPI backend for satellite-derived AQI & HCHO analysis"
 readme = "README.md"
 authors = [
     { name = "x1-xh", email = "parammehta06@icloud.com" }
@@ -10,6 +10,13 @@ requires-python = ">=3.14"
 dependencies = [
     "fastapi>=0.141.1",
     "uvicorn[standard]>=0.52.1",
+    "pyyaml>=6.0",
+    "pydantic>=2.6",
+    "numpy>=1.26",
+    "pandas>=2.1",
+    "scipy>=1.11",
+    "scikit-learn>=1.4",
+    "pytest>=8.0",
 ]
 
 [project.scripts]
