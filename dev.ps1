@@ -9,8 +9,8 @@ Write-Host "🐍 Starting backend (FastAPI) on http://127.0.0.1:8000" -Foregroun
 $BackendProcess = Start-Process python -ArgumentList "-m uvicorn iic_backend.main:app --app-dir src --reload --port 8000" -WorkingDirectory (Join-Path $PSScriptRoot "backend") -PassThru -NoNewWindow
 
 # Start Frontend
-Write-Host "⚡ Starting frontend (Vite + React) on http://localhost:5173" -ForegroundColor Green
-$FrontendProcess = Start-Process npm -ArgumentList "run dev" -WorkingDirectory (Join-Path $PSScriptRoot "frontend") -PassThru -NoNewWindow
+Write-Host "⚡ Starting frontend (Next.js) on http://localhost:3000" -ForegroundColor Green
+$FrontendProcess = Start-Process npm.cmd -ArgumentList "run dev" -WorkingDirectory (Join-Path $PSScriptRoot "frontend") -PassThru -NoNewWindow
 
 # Handle Cleanup on exit
 try {

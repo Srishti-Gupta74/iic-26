@@ -24,7 +24,7 @@ export function DecryptedText({
   characters = 'ABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789§±#$@%&*',
   className = '',
   parentClassName = '',
-  encryptedClassName = 'mono text-cyan-400 opacity-80',
+  encryptedClassName = 'mono text-violet-500 opacity-80',
   animateOn = 'mount',
 }: DecryptedTextProps) {
   const [displayText, setDisplayText] = useState(text);

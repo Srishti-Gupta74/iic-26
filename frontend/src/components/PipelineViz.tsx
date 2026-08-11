@@ -3,24 +3,24 @@
 import { useState } from 'react';
 
 const INPUTS = [
-  { id: 'insat', label: 'INSAT-3D', sub: 'Geostationary AOD · 10 km · 30-min', icon: '🛰️' },
-  { id: 's5p', label: 'Sentinel-5P', sub: 'TROPOMI NO₂ SO₂ CO O₃ HCHO columns', icon: '🌍' },
-  { id: 'era5', label: 'ERA5', sub: 'Reanalysis met + boundary-layer height', icon: '🌤️' },
-  { id: 'cpcb', label: 'CPCB', sub: 'Ground-station truth · PM2.5 PM10 NO₂ SO₂ O₃ CO', icon: '📡' },
-  { id: 'viirs', label: 'VIIRS Fire', sub: '375 m active fire · FRP', icon: '🔥' },
-  { id: 'modis', label: 'MODIS', sub: 'Fire / burned area / EVI', icon: '🌿' },
+  { id: 'insat', label: 'INSAT-3D', sub: 'Geostationary AOD · 10 km · 30-min', icon: '' },
+  { id: 's5p', label: 'Sentinel-5P', sub: 'TROPOMI NO₂ SO₂ CO O₃ HCHO columns', icon: '' },
+  { id: 'era5', label: 'ERA5', sub: 'Reanalysis met + boundary-layer height', icon: '' },
+  { id: 'cpcb', label: 'CPCB', sub: 'Ground-station truth · PM2.5 PM10 NO₂ SO₂ O₃ CO', icon: '' },
+  { id: 'viirs', label: 'VIIRS Fire', sub: '375 m active fire · FRP', icon: '' },
+  { id: 'modis', label: 'MODIS', sub: 'Fire / burned area / EVI', icon: '' },
 ];
 
 const STAGES = [
-  { id: 'fusion', label: 'Data Fusion', sub: 'Co-register all sources onto one grid', icon: '🔗' },
-  { id: 'pre', label: 'Processing', sub: 'QA filter · regrid · collocate · features', icon: '⚙️' },
-  { id: 'ml', label: 'Random Forest', sub: 'Per-pollutant predictor (deployed)', icon: '🌲' },
+  { id: 'fusion', label: 'Data Fusion', sub: 'Co-register all sources onto one grid', icon: '' },
+  { id: 'pre', label: 'Processing', sub: 'QA filter · regrid · collocate · features', icon: '' },
+  { id: 'ml', label: 'Random Forest', sub: 'Per-pollutant predictor (deployed)', icon: '' },
 ];
 
 const OUTPUTS = [
-  { id: 'aqi', label: 'AQI Maps', sub: 'Surface pollutants → CPCB AQI → daily maps', icon: '🗺️' },
-  { id: 'hcho', label: 'HCHO Hotspots', sub: 'PHV / Getis-Ord Gi* detection', icon: '🔬' },
-  { id: 'transport', label: 'Transport', sub: 'ERA5 back-trajectories', icon: '💨' },
+  { id: 'aqi', label: 'AQI Maps', sub: 'Surface pollutants → CPCB AQI → daily maps', icon: '' },
+  { id: 'hcho', label: 'HCHO Hotspots', sub: 'PHV / Getis-Ord Gi* detection', icon: '' },
+  { id: 'transport', label: 'Transport', sub: 'ERA5 back-trajectories', icon: '' },
 ];
 
 export function PipelineViz() {

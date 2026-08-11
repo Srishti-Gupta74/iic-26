@@ -55,7 +55,7 @@ export function AuroraBackground({ children }: { children?: React.ReactNode }) {
             width: '50vw',
             height: '50vw',
             borderRadius: '50%',
-            background: 'radial-gradient(circle, rgba(0, 230, 118, 0.08) 0%, transparent 60%)',
+            background: 'radial-gradient(circle, rgba(124, 58, 237, 0.06) 0%, transparent 60%)',
             filter: 'blur(70px)',
             animation: 'aurora-pulse 16s ease-in-out infinite alternate',
           }}

@@ -14,23 +14,23 @@ interface NodeDef {
 }
 
 const INPUTS: NodeDef[] = [
-  { id: 'insat', label: 'INSAT-3D', sub: 'Geostationary AOD · 10 km · 30-min (MOSDAC)', icon: '🛰️', x: 120, y: 50, type: 'input', color: 'var(--accent)' },
-  { id: 's5p', label: 'Sentinel-5P', sub: 'TROPOMI NO₂ SO₂ CO O₃ HCHO columns', icon: '🌍', x: 120, y: 122, type: 'input', color: 'var(--accent-purple)' },
-  { id: 'era5', label: 'ERA5', sub: 'Reanalysis meteorology + boundary-layer height', icon: '🌤️', x: 120, y: 194, type: 'input', color: 'var(--accent-cyan)' },
-  { id: 'cpcb', label: 'CPCB', sub: 'Ground-station truth · PM2.5 PM10 NO₂ SO₂ O₃ CO', icon: '📡', x: 120, y: 266, type: 'input', color: 'var(--accent-success)' },
-  { id: 'viirs', label: 'VIIRS', sub: '375 m active fire · FRP', icon: '🔥', x: 120, y: 338, type: 'input', color: 'var(--accent-warm)' },
-  { id: 'modis', label: 'MODIS', sub: 'Fire / burned area / EVI', icon: '🌿', x: 120, y: 410, type: 'input', color: '#ffd600' },
+  { id: 'insat', label: 'INSAT-3D', sub: 'Geostationary AOD · 10 km · 30-min (MOSDAC)', icon: '', x: 120, y: 50, type: 'input', color: 'var(--accent)' },
+  { id: 's5p', label: 'Sentinel-5P', sub: 'TROPOMI NO₂ SO₂ CO O₃ HCHO columns', icon: '', x: 120, y: 122, type: 'input', color: 'var(--accent-purple)' },
+  { id: 'era5', label: 'ERA5', sub: 'Reanalysis meteorology + boundary-layer height', icon: '', x: 120, y: 194, type: 'input', color: 'var(--accent-cyan)' },
+  { id: 'cpcb', label: 'CPCB', sub: 'Ground-station truth · PM2.5 PM10 NO₂ SO₂ O₃ CO', icon: '', x: 120, y: 266, type: 'input', color: 'var(--accent-success)' },
+  { id: 'viirs', label: 'VIIRS', sub: '375 m active fire · FRP', icon: '', x: 120, y: 338, type: 'input', color: 'var(--accent-warm)' },
+  { id: 'modis', label: 'MODIS', sub: 'Fire / burned area / EVI', icon: '', x: 120, y: 410, type: 'input', color: '#ffd600' },
 ];
 
 const STAGES: NodeDef[] = [
-  { id: 'fusion', label: 'Data Fusion', sub: 'Co-register all sources onto 1 km India backbone', icon: '🔗', x: 360, y: 230, type: 'stage', color: 'var(--accent)' },
-  { id: 'pre', label: 'Processing', sub: 'QA filter · regrid · collocate · feature engineering', icon: '⚙️', x: 540, y: 230, type: 'stage', color: 'var(--accent-purple)' },
-  { id: 'ml', label: 'Random Forest', sub: 'Per-pollutant predictor (deployed) · CNN-LSTM validated', icon: '🌲', x: 720, y: 230, type: 'stage', color: 'var(--accent-cyan)' },
+  { id: 'fusion', label: 'Data Fusion', sub: 'Co-register all sources onto 1 km India backbone', icon: '', x: 360, y: 230, type: 'stage', color: 'var(--accent)' },
+  { id: 'pre', label: 'Processing', sub: 'QA filter · regrid · collocate · feature engineering', icon: '', x: 540, y: 230, type: 'stage', color: 'var(--accent-purple)' },
+  { id: 'ml', label: 'Random Forest', sub: 'Per-pollutant predictor (deployed) · CNN-LSTM validated', icon: '', x: 720, y: 230, type: 'stage', color: 'var(--accent-cyan)' },
 ];
 
 const OUTPUTS: NodeDef[] = [
-  { id: 'aqi', label: 'AQI Maps', sub: 'Surface pollutants → CPCB AQI → daily maps', icon: '🗺️', x: 920, y: 150, type: 'output', color: 'var(--accent-success)' },
-  { id: 'hot', label: 'Hotspots', sub: 'PHV / Getis-Ord Gi* / connected-component detection', icon: '🔬', x: 920, y: 310, type: 'output', color: 'var(--accent-danger)' },
+  { id: 'aqi', label: 'AQI Maps', sub: 'Surface pollutants → CPCB AQI → daily maps', icon: '', x: 920, y: 150, type: 'output', color: 'var(--accent-success)' },
+  { id: 'hot', label: 'Hotspots', sub: 'PHV / Getis-Ord Gi* / connected-component detection', icon: '', x: 920, y: 310, type: 'output', color: 'var(--accent-danger)' },
 ];
 
 function edgePath(x1: number, y1: number, x2: number, y2: number) {
@@ -72,7 +72,7 @@ export function Pipeline() {
               <path
                 d={edge.path}
                 fill="none"
-                stroke="rgba(255, 255, 255, 0.12)"
+                stroke="rgba(100, 116, 139, 0.15)"
                 strokeWidth="1.5"
               />
               {/* Flowing animated particle */}
@@ -103,7 +103,7 @@ export function Pipeline() {
                   cy={node.y}
                   r={isHovered ? 18 : 15}
                   fill="var(--bg-card)"
-                  stroke={isHovered ? node.color : 'rgba(255,255,255,0.2)'}
+                  stroke={isHovered ? node.color : 'rgba(100, 116, 139, 0.2)'}
                   strokeWidth={isHovered ? 2.5 : 1.5}
                   style={{ transition: 'all 0.2s', filter: isHovered ? `drop-shadow(0 0 10px ${node.color})` : 'none' }}
                 />
@@ -146,8 +146,8 @@ export function Pipeline() {
                   width="120"
                   height="40"
                   rx="10"
-                  fill={isHovered ? `${node.color}22` : 'var(--bg-card)'}
-                  stroke={isHovered ? node.color : 'rgba(255,255,255,0.2)'}
+                  fill="var(--bg-card)"
+                  stroke={isHovered ? node.color : 'rgba(100, 116, 139, 0.2)'}
                   strokeWidth={isHovered ? 2 : 1}
                   style={{ transition: 'all 0.2s', filter: isHovered ? `drop-shadow(0 0 12px ${node.color})` : 'none' }}
                 />
@@ -189,8 +189,8 @@ export function Pipeline() {
                   width="120"
                   height="40"
                   rx="10"
-                  fill={isHovered ? `${node.color}22` : 'var(--bg-card)'}
-                  stroke={isHovered ? node.color : 'rgba(255,255,255,0.2)'}
+                  fill="var(--bg-card)"
+                  stroke={isHovered ? node.color : 'rgba(100, 116, 139, 0.2)'}
                   strokeWidth={isHovered ? 2 : 1}
                   style={{ transition: 'all 0.2s', filter: isHovered ? `drop-shadow(0 0 12px ${node.color})` : 'none' }}
                 />

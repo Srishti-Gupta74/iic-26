@@ -52,10 +52,10 @@ export function SpotlightCard({
         position: 'relative',
         borderRadius: '20px',
         border: '1px solid var(--glass-border, rgba(255, 255, 255, 0.12))',
-        background: mode === 'glass' ? 'var(--bg-card, rgba(13, 24, 46, 0.65))' : 'var(--bg-surface)',
+        background: mode === 'glass' ? 'var(--bg-card, rgba(255, 255, 255, 0.85))' : 'var(--bg-surface)',
         backdropFilter: mode === 'glass' ? 'blur(20px) saturate(180%)' : 'none',
         WebkitBackdropFilter: mode === 'glass' ? 'blur(20px) saturate(180%)' : 'none',
-        boxShadow: 'inset 0 1px 1px 0 rgba(255, 255, 255, 0.15), 0 8px 32px rgba(0, 0, 0, 0.4)',
+        boxShadow: 'inset 0 1px 1px 0 rgba(100, 116, 139, 0.1), 0 8px 32px rgba(0, 0, 0, 0.08)',
         overflow: 'hidden',
         transition: 'border-color 0.3s ease, transform 0.3s cubic-bezier(0.34, 1.56, 0.64, 1), box-shadow 0.3s ease',
         ...style,
@@ -70,7 +70,7 @@ export function SpotlightCard({
           inset: 0,
           opacity,
           transition: 'opacity 0.3s ease',
-          background: `radial-gradient(600px circle at ${position.x}px ${position.y}px, ${spotlightColor}, transparent 40%)`,
+          // background: `radial-gradient(600px circle at ${position.x}px ${position.y}px, ${spotlightColor}, transparent 40%)`,
           zIndex: 1,
         }}
       />
