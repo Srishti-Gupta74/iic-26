@@ -2,6 +2,7 @@
 
 import { useState } from 'react';
 import Link from 'next/link';
+import { Satellite } from 'lucide-react';
 import { usePathname } from 'next/navigation';
 import { DecryptedText } from '@/components/reactbits/DecryptedText';
 import { GlassBadge } from '@/components/reactbits/GlassBadge';
@@ -60,7 +61,7 @@ export function Sidebar() {
         left: 0,
         right: 0,
         height: '64px',
-        background: 'rgba(8, 15, 36, 0.85)',
+        background: 'rgba(255, 255, 255, 0.92)',
         backdropFilter: 'blur(20px)',
         WebkitBackdropFilter: 'blur(20px)',
         borderBottom: '1px solid var(--glass-border)',
@@ -71,17 +72,19 @@ export function Sidebar() {
       }}>
         <div style={{ display: 'flex', alignItems: 'center', gap: '0.75rem' }}>
           <div style={{
-            width: '34px', height: '34px', borderRadius: '10px',
-            background: 'linear-gradient(135deg, var(--accent), var(--accent-indigo))',
-            display: 'flex', alignItems: 'center', justifyContent: 'center',
-            boxShadow: '0 2px 14px rgba(0, 245, 212, 0.35)',
+            width: '38px',
+            height: '38px',
+            borderRadius: '12px',
+            background: '#faf5ff', // light purple background
+            display: 'flex',
+            alignItems: 'center',
+            justifyContent: 'center',
+            border: 'none',
           }}>
-            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#040814" strokeWidth="2.5">
-              <circle cx="12" cy="12" r="10" /><path d="M12 2a7 7 0 017 7" />
-            </svg>
+            <Satellite size={22} color="#a855f7" strokeWidth={2.5} />
           </div>
-          <span style={{ fontFamily: 'var(--font-heading)', fontWeight: 700, fontSize: '1rem', color: 'var(--text-1)' }}>
-            Antariksh Drishti
+          <span style={{ fontFamily: 'var(--font-heading)', fontWeight: 700, fontSize: '1.2rem', color: '#1e293b' }}>
+            Antariksh <span style={{ color: '#a855f7' }}>Drishti</span>
           </span>
         </div>
         <button
@@ -107,7 +110,7 @@ export function Sidebar() {
         <div
           onClick={() => setMobileOpen(false)}
           style={{
-            position: 'fixed', inset: 0, background: 'rgba(0,0,0,0.6)',
+            position: 'fixed', inset: 0, background: 'rgba(0, 0, 0, 0.25)',
             backdropFilter: 'blur(4px)',
             zIndex: 1002, display: 'none',
           }}
@@ -123,14 +126,14 @@ export function Sidebar() {
           left: 0,
           bottom: 0,
           width: 'var(--sidebar-width)',
-          background: 'rgba(8, 15, 36, 0.75)',
+          background: 'rgba(255, 255, 255, 0.88)',
           backdropFilter: 'blur(24px) saturate(180%)',
           WebkitBackdropFilter: 'blur(24px) saturate(180%)',
           borderRight: '1px solid var(--glass-border)',
           display: 'flex',
           flexDirection: 'column',
           zIndex: 1003,
-          boxShadow: 'inset -1px 0 1px 0 rgba(255, 255, 255, 0.05), 10px 0 30px rgba(0,0,0,0.4)',
+          boxShadow: 'inset -1px 0 1px 0 rgba(100, 116, 139, 0.08), 0 8px 32px rgba(100, 116, 139, 0.1)',
           transition: 'transform 0.3s var(--ease-out)',
         }}
         className={`sidebar ${mobileOpen ? 'sidebar-open' : ''}`}
@@ -147,26 +150,23 @@ export function Sidebar() {
             width: '38px',
             height: '38px',
             borderRadius: '12px',
-            background: 'linear-gradient(135deg, var(--accent), var(--accent-indigo))',
+            background: '#faf5ff',
             display: 'flex',
             alignItems: 'center',
             justifyContent: 'center',
-            boxShadow: '0 4px 18px rgba(0, 245, 212, 0.35)',
-            border: '1px solid rgba(255, 255, 255, 0.2)',
+            border: 'none',
           }}>
-            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#040814" strokeWidth="2.5">
-              <circle cx="12" cy="12" r="10" /><path d="M12 2a7 7 0 017 7" />
-            </svg>
+            <Satellite size={22} color="#a855f7" strokeWidth={2.5} />
           </div>
           <div>
             <div style={{
               fontFamily: 'var(--font-heading)',
               fontWeight: 700,
-              fontSize: '1rem',
-              color: 'var(--text-1)',
+              fontSize: '1.2rem',
+              color: '#1e293b',
               lineHeight: 1.2,
             }}>
-              Antariksh Drishti
+              Antariksh <span style={{ color: '#a855f7' }}>Drishti</span>
             </div>
             <div style={{
               fontFamily: 'var(--font-mono)',
@@ -200,9 +200,9 @@ export function Sidebar() {
                   fontSize: '0.88rem',
                   fontWeight: isActive ? 600 : 400,
                   color: isActive ? 'var(--accent)' : 'var(--text-2)',
-                  background: isActive ? 'rgba(0, 245, 212, 0.10)' : 'transparent',
-                  border: isActive ? '1px solid rgba(0, 245, 212, 0.28)' : '1px solid transparent',
-                  boxShadow: isActive ? 'inset 0 1px 1px rgba(255, 255, 255, 0.15), 0 4px 16px rgba(0, 245, 212, 0.15)' : 'none',
+                  background: isActive ? 'rgba(168, 85, 247, 0.10)' : 'transparent',
+                  border: isActive ? '1px solid rgba(168, 85, 247, 0.28)' : '1px solid transparent',
+                  boxShadow: isActive ? 'inset 0 1px 1px rgba(100, 116, 139, 0.15), 0 4px 16px rgba(168, 85, 247, 0.15)' : 'none',
                   transition: 'all 0.25s var(--ease-bounce)',
                   textDecoration: 'none',
                 }}
@@ -230,7 +230,7 @@ export function Sidebar() {
         <div style={{
           padding: '1.25rem',
           borderTop: '1px solid var(--glass-border)',
-          background: 'rgba(4, 8, 20, 0.4)',
+          background: 'rgba(241, 245, 249, 0.6)',
         }}>
           <div style={{
             fontFamily: 'var(--font-mono)',
@@ -239,8 +239,8 @@ export function Sidebar() {
             letterSpacing: '0.06em',
             lineHeight: 1.6,
           }}>
-            ISRO · Bharatiya Antariksh
-            <br />Hackathon 2026 · Challenge 03
+            Satellite-derived Air Quality
+            <br />Intelligence for India
           </div>
           <div style={{ marginTop: '0.6rem' }}>
             <GlassBadge variant="cyan" pulse={true}>

@@ -261,17 +261,17 @@ export function NeuralPlayground() {
             const acts = forwardPass(inputs, weightsRef.current, biasesRef.current);
             const val = acts[acts.length - 1][0]; // in [-1, 1]
 
-            // Color interpolation: -1 -> Orange (#ff9100), 0 -> dark (#0a1628), +1 -> Cyan (#00e5ff)
-            let r = 10, g = 22, b = 40;
+            // Color interpolation: -1 -> Orange (#a78bfa), 0 -> dark (#e8edf5), +1 -> Cyan (#7c3aed)
+            let r = 232, g = 237, b = 245;
             if (val > 0) {
-              r = Math.round(10 + val * (0 - 10));
-              g = Math.round(22 + val * (229 - 22));
-              b = Math.round(40 + val * (255 - 40));
+              r = Math.round(232 + val * (124 - 232));
+              g = Math.round(237 + val * (58 - 237));
+              b = Math.round(245 + val * (237 - 245));
             } else {
               const absVal = Math.abs(val);
-              r = Math.round(10 + absVal * (255 - 10));
-              g = Math.round(22 + absVal * (145 - 22));
-              b = Math.round(40 + absVal * (0 - 40));
+              r = Math.round(232 + absVal * (167 - 232));
+              g = Math.round(237 + absVal * (139 - 237));
+              b = Math.round(245 + absVal * (250 - 245));
             }
 
             imgData.data[ptr] = r;
@@ -291,7 +291,7 @@ export function NeuralPlayground() {
           const cy = (5 - pt.x2) * scaleY;
           ctx.beginPath();
           ctx.arc(cx, cy, 3.5, 0, 2 * Math.PI);
-          ctx.fillStyle = pt.label === 1 ? '#00e5ff' : '#ff9100';
+          ctx.fillStyle = pt.label === 1 ? '#7c3aed' : '#a78bfa';
           ctx.strokeStyle = '#ffffff';
           ctx.lineWidth = 1;
           ctx.fill();
@@ -333,16 +333,16 @@ export function NeuralPlayground() {
             val = layerAct[neuronIdx];
           }
 
-          let r = 10, g = 22, b = 40;
+          let r = 232, g = 237, b = 245;
           if (val > 0) {
-            r = Math.round(10 + Math.min(1, val) * (0 - 10));
-            g = Math.round(22 + Math.min(1, val) * (229 - 22));
-            b = Math.round(40 + Math.min(1, val) * (255 - 40));
+            r = Math.round(232 + Math.min(1, val) * (124 - 232));
+            g = Math.round(237 + Math.min(1, val) * (58 - 237));
+            b = Math.round(245 + Math.min(1, val) * (237 - 245));
           } else {
             const absVal = Math.abs(Math.max(-1, val));
-            r = Math.round(10 + absVal * (255 - 10));
-            g = Math.round(22 + absVal * (145 - 22));
-            b = Math.round(40 + absVal * (0 - 40));
+            r = Math.round(232 + absVal * (167 - 232));
+            g = Math.round(237 + absVal * (139 - 237));
+            b = Math.round(245 + absVal * (250 - 245));
           }
 
           imgData.data[ptr] = r;
@@ -431,7 +431,7 @@ export function NeuralPlayground() {
             style={{
               padding: '0.5rem 1.25rem',
               fontSize: '0.85rem',
-              background: isPlaying ? 'linear-gradient(135deg, #ff9100, #ff3d00)' : undefined,
+              background: isPlaying ? 'linear-gradient(135deg, #a78bfa, #6366f1)' : undefined,
             }}
           >
             {isPlaying ? '❚❚ Pause Training' : '▶ Play Training'}
@@ -680,7 +680,7 @@ export function NeuralPlayground() {
                   return neuronW.map((wVal, fromIdx) => {
                     const absW = Math.abs(wVal);
                     const strokeWidth = Math.max(0.5, Math.min(4, absW * 2.5));
-                    const strokeColor = wVal >= 0 ? '#00e5ff' : '#ff9100';
+                    const strokeColor = wVal >= 0 ? '#7c3aed' : '#a78bfa';
 
                     // Compute start and end relative positions %
                     const numLayers = layers.length;
@@ -816,13 +816,13 @@ export function NeuralPlayground() {
               <div style={{
                 height: '8px',
                 borderRadius: '4px',
-                background: 'linear-gradient(90deg, #ff9100 0%, #0a1628 50%, #00e5ff 100%)',
+                background: 'linear-gradient(90deg, #a78bfa 0%, #e8edf5 50%, #7c3aed 100%)',
                 marginBottom: '4px',
               }} />
               <div style={{ display: 'flex', justifyContent: 'space-between' }} className="mono">
-                <span style={{ fontSize: '0.6rem', color: '#ff9100' }}>-1.0</span>
+                <span style={{ fontSize: '0.6rem', color: '#a78bfa' }}>-1.0</span>
                 <span style={{ fontSize: '0.6rem', color: 'var(--text-3)' }}>0.0</span>
-                <span style={{ fontSize: '0.6rem', color: '#00e5ff' }}>+1.0</span>
+                <span style={{ fontSize: '0.6rem', color: '#7c3aed' }}>+1.0</span>
               </div>
             </div>
           </div>

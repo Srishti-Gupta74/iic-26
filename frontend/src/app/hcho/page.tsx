@@ -10,10 +10,10 @@ import { GlassBadge } from '@/components/reactbits/GlassBadge';
 import { AuroraBackground } from '@/components/reactbits/AuroraBackground';
 
 const SOURCE_REGIONS = {
-  'Indo-Gangetic Plain': { level: 'High', contribution: 65, sources: ['Agricultural Burning (45%)', 'Industrial Emissions (30%)', 'Vehicular Pollution (25%)'], color: '#ff2a5f', variant: 'coral' as const },
-  'North-East India': { level: 'Moderate', contribution: 15, sources: ['Biomass Burning (50%)', 'Forest Fires (35%)', 'Urban Emissions (15%)'], color: '#ff9e00', variant: 'amber' as const },
-  'Central India': { level: 'Moderate', contribution: 10, sources: ['Forest Fires (40%)', 'Industrial Activities (35%)', 'Agricultural Burning (25%)'], color: '#ff9e00', variant: 'amber' as const },
-  'Southern India': { level: 'Low', contribution: 10, sources: ['Urban Emissions (50%)', 'Industrial Zones (30%)', 'Biomass Burning (20%)'], color: '#00e676', variant: 'emerald' as const },
+  'Indo-Gangetic Plain': { level: 'High', contribution: 65, sources: ['Agricultural Burning (45%)', 'Industrial Emissions (30%)', 'Vehicular Pollution (25%)'], color: '#6366f1', variant: 'coral' as const },
+  'North-East India': { level: 'Moderate', contribution: 15, sources: ['Biomass Burning (50%)', 'Forest Fires (35%)', 'Urban Emissions (15%)'], color: '#a78bfa', variant: 'amber' as const },
+  'Central India': { level: 'Moderate', contribution: 10, sources: ['Forest Fires (40%)', 'Industrial Activities (35%)', 'Agricultural Burning (25%)'], color: '#a78bfa', variant: 'amber' as const },
+  'Southern India': { level: 'Low', contribution: 10, sources: ['Urban Emissions (50%)', 'Industrial Zones (30%)', 'Biomass Burning (20%)'], color: '#38bdf8', variant: 'emerald' as const },
 };
 
 const FIRE_CORR = [
@@ -28,43 +28,102 @@ const FIRE_CORR = [
 ];
 
 const TRANSPORT_STEPS = [
-  { num: '01', label: 'Source Window', desc: 'Identify upwind fire clusters, industrial VOC signals, or urban emissions.', icon: '🔥', color: '#ff2a5f' },
-  { num: '02', label: 'Wind Alignment', desc: 'Check whether ERA5 reanalysis wind vectors carry the plume downwind.', icon: '💨', color: '#00f5d4' },
-  { num: '03', label: 'Receptor Impact', desc: 'Compare downwind HCHO column and CPCB surface station surge.', icon: '📡', color: '#818cf8' },
+  { num: '01', label: 'Source Window', desc: 'Identify upwind fire clusters, industrial VOC signals, or urban emissions.', icon: '', color: '#6366f1' },
+  { num: '02', label: 'Wind Alignment', desc: 'Check whether ERA5 reanalysis wind vectors carry the plume downwind.', icon: '', color: '#7c3aed' },
+  { num: '03', label: 'Receptor Impact', desc: 'Compare downwind HCHO column and CPCB surface station surge.', icon: '', color: '#818cf8' },
 ];
 
 function CorrelationBarChart() {
+  const [hovered, setHovered] = React.useState<string | null>(null);
   const maxFires = Math.max(...FIRE_CORR.map((d) => d.fires));
   const maxHcho = Math.max(...FIRE_CORR.map((d) => d.hcho));
   const h = 185;
 
   return (
-    <SpotlightCard spotlightColor="rgba(255, 158, 0, 0.15)" borderColor="rgba(255, 158, 0, 0.4)">
+    <SpotlightCard spotlightColor="rgba(167, 139, 250, 0.15)" borderColor="rgba(167, 139, 250, 0.4)">
       <div style={{ padding: '1.75rem' }}>
         <div className="label" style={{ marginBottom: '1.25rem', color: 'var(--accent-warm)' }}>SEASONAL FIRE–HCHO DYNAMICS</div>
         <div style={{ display: 'flex', gap: '10px', alignItems: 'end', height: `${h}px` }}>
-          {FIRE_CORR.map((d) => (
-            <div key={d.month} style={{ flex: 1, display: 'flex', flexDirection: 'column', alignItems: 'center', gap: '4px' }}>
-              {/* HCHO dot */}
-              <div style={{
-                width: '10px',
-                height: '10px',
-                borderRadius: '50%',
-                background: 'var(--accent)',
-                marginBottom: `${(d.hcho / maxHcho) * (h - 50)}px`,
-                boxShadow: '0 0 10px var(--accent)',
-              }} />
-              {/* Fire bar */}
-              <div style={{
-                width: '100%',
-                height: `${(d.fires / maxFires) * (h - 50)}px`,
-                background: 'linear-gradient(180deg, var(--accent-warm), var(--accent-danger))',
-                borderRadius: '6px 6px 0 0',
-                minHeight: '4px',
-              }} />
-              <span className="mono" style={{ fontSize: '0.68rem', color: 'var(--text-2)' }}>{d.month}</span>
-            </div>
-          ))}
+          {FIRE_CORR.map((d) => {
+            const isHovered = hovered === d.month;
+            return (
+              <div 
+                key={d.month} 
+                onMouseEnter={() => setHovered(d.month)}
+                onMouseLeave={() => setHovered(null)}
+                style={{ 
+                  flex: 1, 
+                  display: 'flex', 
+                  flexDirection: 'column', 
+                  justifyContent: 'flex-end',
+                  alignItems: 'center', 
+                  cursor: 'pointer',
+                  position: 'relative',
+                  transform: isHovered ? 'translateY(-2px)' : 'none',
+                  transition: 'all 0.2s',
+                  height: '100%'
+                }}>
+                
+                {isHovered && (
+                  <div style={{
+                    position: 'absolute',
+                    top: '-35px',
+                    background: 'var(--bg-surface)',
+                    border: '1px solid var(--border)',
+                    padding: '0.4rem 0.6rem',
+                    borderRadius: '8px',
+                    boxShadow: '0 4px 12px rgba(0,0,0,0.05)',
+                    zIndex: 10,
+                    pointerEvents: 'none',
+                    whiteSpace: 'nowrap',
+                    animation: 'fadeIn 0.15s ease-out',
+                  }}>
+                    <div style={{ display: 'flex', gap: '0.75rem' }}>
+                      <span className="mono" style={{ fontSize: '0.7rem', color: 'var(--accent-warm)' }}>{d.fires} Fires</span>
+                      <span className="mono" style={{ fontSize: '0.7rem', color: 'var(--accent)' }}>{d.hcho} HCHO</span>
+                    </div>
+                  </div>
+                )}
+
+                {/* HCHO dot */}
+                <div style={{
+                  position: 'absolute',
+                  bottom: `calc(20px + ${(d.hcho / maxHcho) * (h - 50)}px - ${isHovered ? 6 : 5}px)`,
+                  width: isHovered ? '12px' : '10px',
+                  height: isHovered ? '12px' : '10px',
+                  borderRadius: '50%',
+                  background: 'var(--accent)',
+                  boxShadow: isHovered ? '0 0 15px var(--accent)' : '0 0 10px var(--accent)',
+                  transition: 'all 0.2s',
+                  zIndex: 2,
+                }} />
+
+                {/* Fire bar */}
+                <div style={{
+                  width: '100%',
+                  height: `${(d.fires / maxFires) * (h - 50)}px`,
+                  background: 'linear-gradient(180deg, var(--accent-warm), var(--accent-danger))',
+                  borderRadius: '6px 6px 0 0',
+                  minHeight: '4px',
+                  opacity: hovered && !isHovered ? 0.6 : 1,
+                  transition: 'all 0.2s',
+                  marginBottom: '8px'
+                }} />
+                
+                {/* Month label */}
+                <span className="mono" style={{ 
+                  fontSize: '0.68rem', 
+                  color: isHovered ? 'var(--text-1)' : 'var(--text-2)',
+                  fontWeight: isHovered ? 600 : 400,
+                  transition: 'all 0.2s',
+                  height: '12px',
+                  lineHeight: '12px'
+                }}>
+                  {d.month}
+                </span>
+              </div>
+            );
+          })}
         </div>
         <div style={{ display: 'flex', gap: '1.5rem', marginTop: '1.25rem' }}>
           <span style={{ display: 'flex', alignItems: 'center', gap: '0.4rem' }}>
@@ -76,6 +135,12 @@ function CorrelationBarChart() {
             <span className="mono" style={{ fontSize: '0.72rem', color: 'var(--text-2)' }}>TROPOMI HCHO Column</span>
           </span>
         </div>
+        <style jsx>{`
+          @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(4px); }
+            to { opacity: 1; transform: translateY(0); }
+          }
+        `}</style>
       </div>
     </SpotlightCard>
   );
@@ -93,7 +158,7 @@ export default function HCHOPage() {
           <GlassBadge variant="coral">PHV Hotspots (Percentage Higher than Vicinity)</GlassBadge>
           <GlassBadge variant="indigo">Getis-Ord Gi* Spatial Statistics</GlassBadge>
         </div>
-        <h1 className="heading-lg" style={{ marginTop: '0.65rem' }}>
+        <h1 className="heading-lg gradient-text" style={{ marginTop: '0.65rem' }}>
           Formaldehyde &{' '}
           <span className="gradient-text-warm">
             <ShinyText text="Biomass Burning." speed={4} />
@@ -105,7 +170,7 @@ export default function HCHOPage() {
       </div>
 
       {/* Chemical Reaction Pathway */}
-      <SpotlightCard spotlightColor="rgba(255, 158, 0, 0.12)" borderColor="rgba(255, 158, 0, 0.35)" style={{ marginBottom: '1.75rem' }}>
+      <SpotlightCard spotlightColor="rgba(167, 139, 250, 0.12)" borderColor="rgba(167, 139, 250, 0.35)" style={{ marginBottom: '1.75rem' }}>
         <div style={{ padding: '2.25rem' }}>
           <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'center', gap: '2.25rem', flexWrap: 'wrap' }}>
             {[
@@ -119,11 +184,11 @@ export default function HCHOPage() {
                 width: '135px', height: '135px', borderRadius: '50%',
                 border: `2px solid ${i === 2 ? 'var(--accent-warm)' : 'var(--accent)'}`,
                 display: 'flex', flexDirection: 'column', alignItems: 'center', justifyContent: 'center',
-                background: `rgba(${i === 2 ? '255, 158, 0' : '0, 245, 212'}, 0.12)`,
+                background: `rgba(${i === 2 ? '167, 139, 250' : '124, 58, 237'}, 0.12)`,
                 backdropFilter: 'blur(12px)',
-                boxShadow: `0 0 30px rgba(${i === 2 ? '255, 158, 0' : '0, 245, 212'}, 0.25)`,
+                boxShadow: `0 0 30px rgba(${i === 2 ? '167, 139, 250' : '124, 58, 237'}, 0.25)`,
               }}>
-                <div className="heading-md" style={{ color: i === 2 ? 'var(--accent-warm)' : 'var(--accent)' }}>{node.label}</div>
+                <div className="heading-md gradient-text" style={{ color: i === 2 ? 'var(--accent-warm)' : 'var(--accent)' }}>{node.label}</div>
                 <div className="mono" style={{ fontSize: '0.62rem', color: 'var(--text-3)', textAlign: 'center', maxWidth: '90px' }}>{node.sub}</div>
               </div>
             ) : (
@@ -161,7 +226,7 @@ export default function HCHOPage() {
       {/* Source Attribution & Fire Correlation */}
       <section>
         <div className="label" style={{ color: 'var(--accent-warm)', marginBottom: '0.5rem' }}>SOURCE ATTRIBUTION</div>
-        <h2 className="heading-md">Regional Source Attribution & Fire Dynamics.</h2>
+        <h2 className="heading-md gradient-text">Regional Source Attribution & Fire Dynamics.</h2>
 
         <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: '1.5rem', marginTop: '1.5rem' }}>
           <div style={{ display: 'flex', flexDirection: 'column', gap: '0.85rem' }}>
@@ -201,7 +266,7 @@ export default function HCHOPage() {
       {/* Transport Analysis */}
       <section style={{ marginBottom: '2.5rem' }}>
         <div className="label" style={{ color: 'var(--accent)', marginBottom: '0.5rem' }}>ATMOSPHERIC TRANSPORT</div>
-        <h2 className="heading-md">ERA5 Kinematic Back-Trajectories.</h2>
+        <h2 className="heading-md gradient-text">ERA5 Kinematic Back-Trajectories.</h2>
         <p className="body-md" style={{ maxWidth: '600px', marginTop: '0.4rem', marginBottom: '1.5rem' }}>
           Pollution does not remain stationary. Kinematic trajectories trace air parcels backwards to quantify upwind fire intersection.
         </p>
@@ -222,3 +287,4 @@ export default function HCHOPage() {
     </AuroraBackground>
   );
 }
+

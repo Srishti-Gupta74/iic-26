@@ -13,13 +13,13 @@ const FORMULAS = [
     label: 'CPCB AQI',
     formula: 'AQI = max(pollutant sub-indices)',
     note: 'The dominant pollutant controls the official AQI category.',
-    color: '#00f5d4',
+    color: '#7c3aed',
   },
   {
     label: 'PHV HCHO Anomaly',
     formula: 'PHV = ((HCHO_pixel - HCHO_mean) / HCHO_mean) × 100',
     note: 'A hotspot is meaningful when it is high relative to nearby background, not only high in absolute value.',
-    color: '#ff9e00',
+    color: '#a78bfa',
   },
   {
     label: 'Source Confidence',
@@ -36,12 +36,8 @@ export default function ImpactPage() {
 
       {/* Header */}
       <div className="page-header">
-        <div style={{ display: 'flex', alignItems: 'center', gap: '0.75rem', flexWrap: 'wrap' }}>
-          <GlassBadge variant="emerald">Policy Decision Layer</GlassBadge>
-          <GlassBadge variant="amber">Transparent Confidence Scorer</GlassBadge>
-          <GlassBadge variant="cyan">NCAP Alignment</GlassBadge>
-        </div>
-        <h1 className="heading-lg" style={{ marginTop: '0.65rem' }}>
+
+        <h1 className="heading-lg gradient-text" style={{ marginTop: '0.65rem' }}>
           From Hotspot to{' '}
           <span className="gradient-text">
             <ShinyText text="Policy Action." speed={4} />
@@ -56,7 +52,7 @@ export default function ImpactPage() {
       {/* Policy Action Board */}
       <section>
         <div className="label" style={{ color: 'var(--accent-warm)', marginBottom: '0.5rem' }}>DECISION LAYER</div>
-        <h2 className="heading-md" style={{ marginBottom: '1.5rem' }}>Policy action board.</h2>
+        <h2 className="heading-md gradient-text" style={{ marginBottom: '1.5rem' }}>Policy action board.</h2>
         <PolicyCards />
       </section>
 
@@ -65,7 +61,7 @@ export default function ImpactPage() {
       {/* Evidence & Transparent Scoring */}
       <section>
         <div className="label" style={{ color: 'var(--accent)', marginBottom: '0.5rem' }}>EVIDENCE & SCORING</div>
-        <h2 className="heading-md">Transparent scoring. No hidden magic.</h2>
+        <h2 className="heading-md gradient-text">Transparent scoring. No hidden magic.</h2>
         <p className="body-md" style={{ maxWidth: '600px', marginTop: '0.5rem', marginBottom: '1.5rem' }}>
           Antariksh Drishti separates official AQI, HCHO anomaly strength and source confidence
           so the system remains explainable and honest about uncertainty.
@@ -78,7 +74,7 @@ export default function ImpactPage() {
       {/* Formulas */}
       <section>
         <div className="label" style={{ color: 'var(--accent-indigo)', marginBottom: '0.5rem' }}>KEY FORMULAS</div>
-        <h2 className="heading-md" style={{ marginBottom: '1.5rem' }}>The math behind the scores.</h2>
+        <h2 className="heading-md gradient-text" style={{ marginBottom: '1.5rem' }}>The math behind the scores.</h2>
         <div className="content-grid cols-3">
           {FORMULAS.map((f) => (
             <SpotlightCard key={f.label} spotlightColor={`${f.color}20`} borderColor={`${f.color}55`}>
@@ -88,7 +84,7 @@ export default function ImpactPage() {
                   display: 'block',
                   padding: '0.85rem 1.1rem',
                   borderRadius: '12px',
-                  background: 'rgba(4, 8, 20, 0.7)',
+                  background: 'rgba(241, 245, 249, 0.9)',
                   fontFamily: 'var(--font-mono)',
                   fontSize: '0.78rem',
                   color: f.color,
@@ -113,7 +109,7 @@ export default function ImpactPage() {
       {/* Future Applications */}
       <section>
         <div className="label" style={{ color: 'var(--accent-success)', marginBottom: '0.5rem' }}>THE REACH</div>
-        <h2 className="heading-md">From orbit to policy.</h2>
+        <h2 className="heading-md gradient-text">From orbit to policy.</h2>
         <p className="body-md" style={{ maxWidth: '500px', marginTop: '0.5rem', marginBottom: '1.5rem' }}>
           Applications that extend satellite-derived air quality intelligence into policy and public health.
         </p>
@@ -124,14 +120,14 @@ export default function ImpactPage() {
 
       {/* Final Impact Statement */}
       <section style={{ marginBottom: '2.5rem' }}>
-        <SpotlightCard spotlightColor="rgba(0, 245, 212, 0.2)" borderColor="rgba(0, 245, 212, 0.45)">
+        <SpotlightCard spotlightColor="rgba(124, 58, 237, 0.2)" borderColor="rgba(124, 58, 237, 0.45)">
           <div style={{
             textAlign: 'center',
             padding: '4.5rem 2rem',
             position: 'relative',
             overflow: 'hidden',
           }}>
-            <h2 className="heading-xl" style={{ maxWidth: '700px', margin: '0 auto' }}>
+            <h2 className="heading-xl gradient-text" style={{ maxWidth: '700px', margin: '0 auto' }}>
               We cannot improve
               <br />
               <span className="gradient-text">
@@ -139,7 +135,6 @@ export default function ImpactPage() {
               </span>
             </h2>
             <p className="body-md" style={{ maxWidth: '500px', margin: '1.5rem auto 0' }}>
-              Built for Bharatiya Antariksh Hackathon 2026 · Challenge 03.
               Satellite-derived air quality intelligence for India.
             </p>
             <div style={{ marginTop: '1.75rem', display: 'flex', gap: '0.75rem', justifyContent: 'center', flexWrap: 'wrap' }}>
@@ -153,3 +148,4 @@ export default function ImpactPage() {
     </AuroraBackground>
   );
 }
+

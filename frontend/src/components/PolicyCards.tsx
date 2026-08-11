@@ -8,35 +8,35 @@ const ACTIONS = [
     confidence: 'High',
     evidence: ['HCHO anomaly', 'VIIRS/MODIS fire cluster', 'downwind path'],
     action: 'Increase crop residue burning surveillance and issue downwind VOC precursor alerts.',
-    icon: '🔥',
+    icon: '',
   },
   {
     title: 'Urban-Industrial VOC',
     confidence: 'Medium',
     evidence: ['HCHO + NO2 / CO context', 'built-up region', 'repeated hotspot'],
     action: 'Prioritize VOC and NO2 source inspection around urban-industrial corridors.',
-    icon: '🏭',
+    icon: '',
   },
   {
     title: 'Port / Shipping',
     confidence: 'Medium',
     evidence: ['coastal HCHO/CO signal', 'port proximity', 'persistent anomaly'],
     action: 'Monitor port emissions and shipping-linked combustion signals.',
-    icon: '🚢',
+    icon: '',
   },
   {
     title: 'Biogenic VOC',
     confidence: 'Medium',
     evidence: ['high vegetation signal', 'high temperature', 'HCHO enhancement'],
     action: 'Flag ozone precursor risk during hot and stagnant conditions.',
-    icon: '🌿',
+    icon: '',
   },
   {
     title: 'Transported Plume',
     confidence: 'High',
     evidence: ['upwind source', 'wind alignment', 'downwind hotspot'],
     action: 'Warn receptor districts and cross-check with CPCB station trends.',
-    icon: '💨',
+    icon: '',
   },
 ];
 
@@ -77,11 +77,10 @@ export function PolicyCards() {
     <div className="content-grid cols-3" style={{ gap: '1rem' }}>
       {ACTIONS.map((a) => (
         <div key={a.title} className="evidence-card">
-          <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'start', marginBottom: '1rem' }}>
-            <span style={{ fontSize: '1.5rem' }}>{a.icon}</span>
+          <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: '1rem' }}>
+            <h3 className="heading-sm">{a.title}</h3>
             <ConfidenceBadge level={a.confidence} />
           </div>
-          <h3 className="heading-sm" style={{ marginBottom: '0.75rem' }}>{a.title}</h3>
           <ul style={{ listStyle: 'none', marginBottom: '1rem' }}>
             {a.evidence.map((e) => (
               <li key={e} className="mono" style={{
@@ -117,8 +116,10 @@ export function EvidenceSection() {
       <div className="content-grid cols-2">
         {EVIDENCE_CARDS.map((card) => (
           <div key={card.title} className="evidence-card">
-            <ConfidenceBadge level={card.confidence} />
-            <h3 className="heading-sm" style={{ marginTop: '0.75rem', marginBottom: '0.5rem' }}>{card.title}</h3>
+            <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: '0.5rem' }}>
+              <h3 className="heading-sm">{card.title}</h3>
+              <ConfidenceBadge level={card.confidence} />
+            </div>
             <p style={{ fontSize: '0.88rem', color: 'var(--text-2)', lineHeight: 1.6, marginBottom: '0.75rem' }}>
               {card.claim}
             </p>
@@ -186,12 +187,12 @@ export function EvidenceSection() {
 }
 
 const APPS = [
-  { title: 'NCAP', desc: 'Track non-attainment cities toward national targets', icon: '📊' },
-  { title: 'Urban Planning', desc: 'Site infrastructure away from chronic exposure', icon: '🏙️' },
-  { title: 'Public Health', desc: 'Quantify exposure where no monitor exists', icon: '🏥' },
-  { title: 'Climate', desc: 'Link air quality to emissions & climate', icon: '🌡️' },
-  { title: 'ISRO Apps', desc: 'Operationalise INSAT-derived air quality', icon: '🛰️' },
-  { title: 'Smart Cities', desc: 'Daily, hyperlocal air-quality intelligence', icon: '🌆' },
+  { title: 'NCAP', desc: 'Track non-attainment cities toward national targets', icon: '' },
+  { title: 'Urban Planning', desc: 'Site infrastructure away from chronic exposure', icon: '' },
+  { title: 'Public Health', desc: 'Quantify exposure where no monitor exists', icon: '' },
+  { title: 'Climate', desc: 'Link air quality to emissions & climate', icon: '' },
+  { title: 'ISRO Apps', desc: 'Operationalise INSAT-derived air quality', icon: '' },
+  { title: 'Smart Cities', desc: 'Daily, hyperlocal air-quality intelligence', icon: '' },
 ];
 
 export function FutureApps() {
@@ -207,3 +208,5 @@ export function FutureApps() {
     </div>
   );
 }
+
+// Trigger hot reload

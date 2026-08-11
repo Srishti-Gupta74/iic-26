@@ -1,5 +1,7 @@
 'use client';
 
+import React from 'react';
+import { motion } from 'framer-motion';
 import { Pipeline } from '@/components/Pipeline';
 import { NeuralNetworkViz } from '@/components/NeuralNetworkViz';
 import { NeuralPlayground } from '@/components/NeuralPlayground';
@@ -47,7 +49,7 @@ export default function MethodologyPage() {
           <GlassBadge variant="indigo">Random-CV vs Spatial-CV</GlassBadge>
           <GlassBadge variant="emerald">161 CPCB Stations</GlassBadge>
         </div>
-        <h1 className="heading-lg" style={{ marginTop: '0.65rem' }}>
+        <h1 className="heading-lg gradient-text" style={{ marginTop: '0.65rem' }}>
           Scientific{' '}
           <span className="gradient-text">
             <ShinyText text="Methodology & Models." speed={4} />
@@ -60,8 +62,8 @@ export default function MethodologyPage() {
 
       {/* Pipeline Visualization */}
       <section>
-        <div className="label" style={{ color: 'var(--accent)', marginBottom: '0.5rem' }}>DATA PIPELINE</div>
-        <h2 className="heading-md">The complete data flow.</h2>
+        <div className="label" style={{ color: 'var(--accent-indigo)', marginBottom: '0.5rem' }}>DATA PIPELINE</div>
+        <h2 className="heading-md gradient-text-indigo" style={{ paddingBottom: '0.2rem' }}>The complete data flow.</h2>
         <div style={{ marginTop: '1.25rem' }}>
           <Pipeline />
         </div>
@@ -71,8 +73,8 @@ export default function MethodologyPage() {
 
       {/* Interactive Neural Network Playground */}
       <section>
-        <div className="label" style={{ color: 'var(--accent-warm)' }}>INTERACTIVE NEURAL SIMULATOR</div>
-        <h2 className="heading-md">Live Neural Network Simulator.</h2>
+        <div className="label" style={{ color: 'var(--accent-indigo)' }}>INTERACTIVE NEURAL SIMULATOR</div>
+        <h2 className="heading-md gradient-text-indigo" style={{ paddingBottom: '0.2rem' }}>Live Neural Network Simulator.</h2>
         <p className="body-md" style={{ maxWidth: '680px', marginTop: '0.5rem', marginBottom: '1.25rem' }}>
           Simulate a real-time Multi-Layer Perceptron (MLP) neural network right in your browser!
           Toggle input features (X₁, X₂, X₁², X₂², sin(X₁)), modify hidden layer topology, adjust learning rate, and watch the 2D decision boundary train live.
@@ -84,13 +86,13 @@ export default function MethodologyPage() {
 
       {/* Deep Learning Architecture */}
       <section>
-        <div className="label" style={{ color: 'var(--accent)', marginBottom: '0.5rem' }}>DEEP LEARNING ARCHITECTURE</div>
-        <h2 className="heading-md">Interactive CNN-LSTM Network Visualizer.</h2>
+        <div className="label" style={{ color: 'var(--accent-indigo)', marginBottom: '0.5rem' }}>DEEP LEARNING ARCHITECTURE</div>
+        <h2 className="heading-md gradient-text-indigo" style={{ paddingBottom: '0.2rem' }}>Interactive CNN-LSTM Network Visualizer.</h2>
         <p className="body-md" style={{ maxWidth: '650px', marginTop: '0.5rem', marginBottom: '1.25rem' }}>
           Explore the 4-stage deep spatiotemporal neural network designed for satellite grid regression.
           Click any layer node to inspect tensor shapes, mathematical formulations, and parameter counts.
         </p>
-        <SpotlightCard spotlightColor="rgba(0, 245, 212, 0.15)" borderColor="rgba(0, 245, 212, 0.35)">
+        <SpotlightCard spotlightColor="rgba(124, 58, 237, 0.15)" borderColor="rgba(124, 58, 237, 0.35)">
           <div style={{ padding: '1.75rem' }}>
             <NeuralNetworkViz />
           </div>
@@ -101,10 +103,10 @@ export default function MethodologyPage() {
 
       {/* Data Sources Table */}
       <section>
-        <div className="label" style={{ color: 'var(--accent)', marginBottom: '0.5rem' }}>DATA SOURCES</div>
-        <h2 className="heading-md">Six satellite + ground streams.</h2>
+        <div className="label" style={{ color: 'var(--accent-indigo)', marginBottom: '0.5rem' }}>DATA SOURCES</div>
+        <h2 className="heading-md gradient-text-indigo" style={{ paddingBottom: '0.2rem' }}>Six satellite + ground streams.</h2>
 
-        <SpotlightCard spotlightColor="rgba(0, 245, 212, 0.1)" borderColor="rgba(0, 245, 212, 0.3)" style={{ marginTop: '1.25rem' }}>
+        <SpotlightCard spotlightColor="rgba(124, 58, 237, 0.1)" borderColor="rgba(124, 58, 237, 0.3)" style={{ marginTop: '1.25rem' }}>
           <div style={{ overflow: 'hidden' }}>
             {/* Table header */}
             <div style={{
@@ -113,7 +115,7 @@ export default function MethodologyPage() {
               gap: '1rem',
               padding: '0.85rem 1.4rem',
               borderBottom: '1px solid var(--glass-border)',
-              background: 'rgba(8, 15, 36, 0.7)',
+              background: 'rgba(255, 255, 255, 0.85)',
             }}>
               {['Dataset', 'Variable', 'Resolution', 'Source'].map((h) => (
                 <span key={h} className="mono" style={{ fontSize: '0.65rem', color: 'var(--text-3)', letterSpacing: '0.1em', textTransform: 'uppercase' }}>
@@ -121,24 +123,29 @@ export default function MethodologyPage() {
                 </span>
               ))}
             </div>
-            {DATA_SOURCES.map((ds) => (
-              <div key={ds.name} style={{
-                display: 'grid',
-                gridTemplateColumns: '1.2fr 1.3fr 0.8fr 1fr',
-                gap: '1rem',
-                padding: '0.85rem 1.4rem',
-                borderBottom: '1px solid var(--glass-border)',
-                transition: 'background 0.2s',
-                alignItems: 'center',
-              }}
-                onMouseEnter={(e) => (e.currentTarget.style.background = 'rgba(255, 255, 255, 0.04)')}
-                onMouseLeave={(e) => (e.currentTarget.style.background = 'transparent')}
+            {DATA_SOURCES.map((ds, i) => (
+              <motion.div 
+                key={ds.name}
+                initial={{ opacity: 0, x: -10 }}
+                whileInView={{ opacity: 1, x: 0 }}
+                viewport={{ once: true, margin: '-20px' }}
+                transition={{ delay: i * 0.08, duration: 0.3 }}
+                whileHover={{ backgroundColor: 'rgba(124, 58, 237, 0.06)', x: 4 }}
+                style={{
+                  display: 'grid',
+                  gridTemplateColumns: '1.2fr 1.3fr 0.8fr 1fr',
+                  gap: '1rem',
+                  padding: '0.85rem 1.4rem',
+                  borderBottom: '1px solid var(--glass-border)',
+                  alignItems: 'center',
+                  cursor: 'default'
+                }}
               >
                 <span style={{ fontFamily: 'var(--font-heading)', fontWeight: 600, fontSize: '0.88rem' }}>{ds.name}</span>
                 <span className="mono" style={{ fontSize: '0.78rem', color: 'var(--text-2)' }}>{ds.variable}</span>
                 <GlassBadge variant={ds.variant}>{ds.resolution}</GlassBadge>
                 <span className="mono" style={{ fontSize: '0.74rem', color: 'var(--text-3)' }}>{ds.source}</span>
-              </div>
+              </motion.div>
             ))}
           </div>
         </SpotlightCard>
@@ -149,7 +156,7 @@ export default function MethodologyPage() {
       {/* Model Validation & Performance Comparison Chart */}
       <section>
         <div className="label" style={{ color: 'var(--accent-indigo)', marginBottom: '0.5rem' }}>MODEL PERFORMANCE</div>
-        <h2 className="heading-md">Dual Cross-Validation Benchmark Chart.</h2>
+        <h2 className="heading-md gradient-text-indigo" style={{ paddingBottom: '0.2rem' }}>Dual Cross-Validation Benchmark Chart.</h2>
         <p className="body-md" style={{ maxWidth: '600px', marginTop: '0.4rem', marginBottom: '1.5rem' }}>
           Comparing Random Forest baseline, CNN-LSTM deep learner, and spatial CV leave-station-out extrapolation floor across pollutants.
         </p>
@@ -161,7 +168,7 @@ export default function MethodologyPage() {
         </SpotlightCard>
 
         {/* Validation Table */}
-        <SpotlightCard spotlightColor="rgba(0, 245, 212, 0.1)" borderColor="rgba(0, 245, 212, 0.3)">
+        <SpotlightCard spotlightColor="rgba(124, 58, 237, 0.1)" borderColor="rgba(124, 58, 237, 0.3)">
           <div style={{ overflow: 'hidden' }}>
             <div style={{
               display: 'grid',
@@ -169,7 +176,7 @@ export default function MethodologyPage() {
               gap: '1rem',
               padding: '0.85rem 1.4rem',
               borderBottom: '1px solid var(--glass-border)',
-              background: 'rgba(8, 15, 36, 0.7)',
+              background: 'rgba(255, 255, 255, 0.85)',
             }}>
               {['Pollutant', 'Random-CV R²', 'Spatial-CV R²', 'RMSE'].map((h) => (
                 <span key={h} className="mono" style={{ fontSize: '0.65rem', color: 'var(--text-3)', letterSpacing: '0.1em', textTransform: 'uppercase' }}>
@@ -177,15 +184,24 @@ export default function MethodologyPage() {
                 </span>
               ))}
             </div>
-            {VALIDATION.map((v) => (
-              <div key={v.pollutant} style={{
-                display: 'grid',
-                gridTemplateColumns: '1fr 1fr 1fr 1fr',
-                gap: '1rem',
-                padding: '0.85rem 1.4rem',
-                borderBottom: '1px solid var(--glass-border)',
-                alignItems: 'center',
-              }}>
+            {VALIDATION.map((v, i) => (
+              <motion.div 
+                key={v.pollutant}
+                initial={{ opacity: 0, x: -10 }}
+                whileInView={{ opacity: 1, x: 0 }}
+                viewport={{ once: true, margin: '-20px' }}
+                transition={{ delay: i * 0.08, duration: 0.3 }}
+                whileHover={{ backgroundColor: 'rgba(124, 58, 237, 0.06)', x: 4 }}
+                style={{
+                  display: 'grid',
+                  gridTemplateColumns: '1fr 1fr 1fr 1fr',
+                  gap: '1rem',
+                  padding: '0.85rem 1.4rem',
+                  borderBottom: '1px solid var(--glass-border)',
+                  alignItems: 'center',
+                  cursor: 'default'
+                }}
+              >
                 <span className="heading-sm" style={{ color: 'var(--accent)', fontSize: '0.95rem' }}>{v.pollutant}</span>
                 <span style={{ fontFamily: 'var(--font-heading)', fontWeight: 700, color: v.randomR2 >= 0.6 ? 'var(--accent-success)' : 'var(--text-1)' }}>
                   {v.randomR2.toFixed(2)}
@@ -197,7 +213,7 @@ export default function MethodologyPage() {
                   {v.spatialR2.toFixed(2)}
                 </span>
                 <span className="mono" style={{ fontSize: '0.78rem', color: 'var(--text-3)' }}>{v.rmse}</span>
-              </div>
+              </motion.div>
             ))}
           </div>
         </SpotlightCard>
@@ -207,22 +223,45 @@ export default function MethodologyPage() {
 
       {/* Research Insights */}
       <section style={{ marginBottom: '2.5rem' }}>
-        <div className="label" style={{ color: 'var(--accent)', marginBottom: '0.5rem' }}>DISCOVERIES</div>
-        <h2 className="heading-md">What the data revealed.</h2>
+        <div className="label" style={{ color: 'var(--accent-indigo)', marginBottom: '0.5rem' }}>DISCOVERIES</div>
+        <h2 className="heading-md gradient-text-indigo" style={{ paddingBottom: '0.2rem' }}>What the data revealed.</h2>
 
         <div style={{ marginTop: '1.5rem', display: 'flex', flexDirection: 'column', gap: '1rem' }}>
           {INSIGHTS.map((insight, i) => (
-            <SpotlightCard key={i} spotlightColor="rgba(0, 245, 212, 0.12)" borderColor="rgba(0, 245, 212, 0.3)">
-              <div style={{ padding: '1.4rem' }}>
-                <h3 className="heading-md" style={{ lineHeight: 1.3 }}>{insight.big}</h3>
-                <p className="mono" style={{ fontSize: '0.78rem', color: 'var(--text-3)', marginTop: '0.5rem' }}>
-                  {insight.small}
-                </p>
-              </div>
-            </SpotlightCard>
+            <motion.div
+              key={i}
+              initial={{ opacity: 0, y: 20 }}
+              whileInView={{ opacity: 1, y: 0 }}
+              viewport={{ once: true, margin: '-50px' }}
+              transition={{ delay: i * 0.12, duration: 0.4, ease: 'easeOut' }}
+              whileHover={{ scale: 1.015, x: 8 }}
+              style={{ cursor: 'pointer' }}
+            >
+              <SpotlightCard spotlightColor="rgba(124, 58, 237, 0.15)" borderColor="rgba(124, 58, 237, 0.35)">
+                <div style={{ padding: '1.4rem', display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
+                  <div>
+                    <h3 className="heading-md gradient-text" style={{ lineHeight: 1.3 }}>{insight.big}</h3>
+                    <p className="mono" style={{ fontSize: '0.78rem', color: 'var(--text-3)', marginTop: '0.5rem' }}>
+                      {insight.small}
+                    </p>
+                  </div>
+                  <div style={{ 
+                    opacity: 0.5, 
+                    fontSize: '1.25rem', 
+                    color: 'var(--accent-indigo)', 
+                    marginLeft: '1rem',
+                    flexShrink: 0,
+                    transition: 'opacity 0.2s'
+                  }}>
+                    →
+                  </div>
+                </div>
+              </SpotlightCard>
+            </motion.div>
           ))}
         </div>
       </section>
     </AuroraBackground>
   );
 }
+

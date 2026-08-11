@@ -8,46 +8,46 @@
 /* ── Design Tokens ── */
 :root {
   /* Palette — deep obsidian space navy */
-  --bg-primary: #040814;
-  --bg-secondary: #080f24;
-  --bg-surface: #0c1630;
-  --bg-card: rgba(13, 24, 46, 0.65);
-  --bg-card-hover: rgba(20, 36, 68, 0.80);
-  --bg-glass: rgba(9, 18, 36, 0.70);
+  --bg-primary: #fafbfe;
+  --bg-secondary: #f1f4fa;
+  --bg-surface: #e8edf5;
+  --bg-card: rgba(255, 255, 255, 0.85);
+  --bg-card-hover: rgba(255, 255, 255, 0.95);
+  --bg-glass: rgba(255, 255, 255, 0.75);
 
   /* Refined High-Contrast Multi-Dimensional Accents */
-  --accent: #00f5d4;              /* Electric Cyan */
-  --accent-cyan: #00f2fe;         /* Aqua Cyan */
-  --accent-emerald: #00e676;      /* Satellite Emerald */
-  --accent-indigo: #6366f1;       /* Orbit Indigo */
-  --accent-violet: #8b5cf6;       /* Sensor Violet */
-  --accent-warm: #ff9e00;         /* Solar Amber */
-  --accent-danger: #ff2a5f;       /* Critical Coral */
-  --accent-success: #00e676;      /* Safe Emerald */
+  --accent: #a855f7;              /* Electric Purple */
+  --accent-cyan: #06b6d4;         /* Aqua Cyan */
+  --accent-emerald: #10b981;      /* Satellite Emerald */
+  --accent-indigo: #8b5cf6;       /* Orbit Indigo */
+  --accent-violet: #d946ef;       /* Sensor Violet */
+  --accent-warm: #f59e0b;         /* Solar Amber */
+  --accent-danger: #ef4444;       /* Critical Coral */
+  --accent-success: #22c55e;      /* Safe Emerald */
 
   /* Glass Optics & Specular Tokens */
-  --glass-border: rgba(255, 255, 255, 0.12);
-  --glass-border-hover: rgba(0, 245, 212, 0.4);
-  --glass-shine: linear-gradient(135deg, rgba(255, 255, 255, 0.18) 0%, rgba(255, 255, 255, 0.02) 100%);
+  --glass-border: rgba(148, 163, 184, 0.15);
+  --glass-border-hover: rgba(168, 85, 247, 0.4);
+  --glass-shine: linear-gradient(135deg, rgba(148, 163, 184, 0.2) 0%, rgba(168, 85, 247, 0.04) 100%);
   --glass-blur: blur(20px) saturate(180%);
 
   /* Gradient Presets */
-  --gradient-cyan-emerald: linear-gradient(135deg, #00f5d4 0%, #00e676 100%);
-  --gradient-cyan-indigo: linear-gradient(135deg, #00f2fe 0%, #6366f1 100%);
-  --gradient-coral-amber: linear-gradient(135deg, #ff2a5f 0%, #ff9e00 100%);
-  --gradient-card: linear-gradient(135deg, rgba(255, 255, 255, 0.06) 0%, rgba(255, 255, 255, 0.01) 100%);
+  --gradient-cyan-emerald: linear-gradient(135deg, #a855f7 0%, #06b6d4 100%);
+  --gradient-cyan-indigo: linear-gradient(135deg, #8b5cf6 0%, #d946ef 100%);
+  --gradient-coral-amber: linear-gradient(135deg, #a855f7 0%, #f59e0b 100%);
+  --gradient-card: linear-gradient(135deg, rgba(148, 163, 184, 0.08) 0%, rgba(168, 85, 247, 0.04) 100%);
 
   /* Text Hierarchy */
-  --text-1: #f8fafc;
-  --text-2: #94a3b8;
+  --text-1: #1e293b;
+  --text-2: #475569;
   --text-3: #64748b;
   --text-accent: var(--accent);
 
   /* Borders & Lines */
-  --border: rgba(255, 255, 255, 0.10);
-  --border-accent: rgba(0, 245, 212, 0.35);
+  --border: rgba(148, 163, 184, 0.25);
+  --border-accent: rgba(168, 85, 247, 0.35);
   --border-indigo: rgba(99, 102, 241, 0.35);
-  --border-warm: rgba(255, 158, 0, 0.35);
+  --border-warm: rgba(167, 139, 250, 0.35);
 
   /* Official CPCB AQI Ramp */
   --aqi-good: #00e676;
@@ -58,9 +58,9 @@
   --aqi-severe: #dd2c00;
 
   /* Shadows & Effects */
-  --shadow-card: inset 0 1px 1px 0 rgba(255, 255, 255, 0.15), 0 12px 36px rgba(0, 0, 0, 0.45);
-  --shadow-glow: 0 0 35px rgba(0, 245, 212, 0.22);
-  --shadow-indigo-glow: 0 0 35px rgba(99, 102, 241, 0.22);
+  --shadow-card: 0 4px 24px rgba(168, 85, 247, 0.08);
+  --shadow-glow: 0 0 20px rgba(168, 85, 247, 0.15);
+  --shadow-indigo-glow: 0 0 20px rgba(99, 102, 241, 0.15);
 
   /* Typography */
   --font-heading: 'Space Grotesk', sans-serif;
@@ -81,18 +81,18 @@
 
 html {
   scroll-behavior: smooth;
-  scrollbar-color: rgba(0, 245, 212, 0.35) var(--bg-primary);
+  scrollbar-color: rgba(168, 85, 247, 0.35) var(--bg-primary);
   scrollbar-width: thin;
 }
 
 ::-webkit-scrollbar { width: 8px; }
 ::-webkit-scrollbar-track { background: var(--bg-primary); }
 ::-webkit-scrollbar-thumb {
-  background: rgba(0, 245, 212, 0.3);
+  background: rgba(168, 85, 247, 0.3);
   border-radius: 999px;
   border: 2px solid var(--bg-primary);
 }
-::-webkit-scrollbar-thumb:hover { background: rgba(0, 245, 212, 0.5); }
+::-webkit-scrollbar-thumb:hover { background: rgba(168, 85, 247, 0.5); }
 
 body {
   background: var(--bg-primary);
@@ -104,11 +104,11 @@ body {
   line-height: 1.6;
   min-height: 100dvh;
   background-image: 
-    radial-gradient(circle at 12% 12%, rgba(0, 245, 212, 0.05) 0%, transparent 45%),
+    radial-gradient(circle at 12% 12%, rgba(168, 85, 247, 0.05) 0%, transparent 45%),
     radial-gradient(circle at 88% 68%, rgba(99, 102, 241, 0.06) 0%, transparent 50%);
 }
 
-::selection { background: rgba(0, 245, 212, 0.25); color: #fff; }
+::selection { background: rgba(168, 85, 247, 0.25); color: #fff; }
 
 a { color: inherit; text-decoration: none; }
 a:focus-visible, button:focus-visible, [tabindex]:focus-visible {
@@ -345,7 +345,7 @@ a:focus-visible, button:focus-visible, [tabindex]:focus-visible {
 .metric-bar {
   height: 8px;
   border-radius: 4px;
-  background: rgba(255, 255, 255, 0.08);
+  background: rgba(148, 163, 184, 0.12);
   overflow: hidden;
   position: relative;
 }
@@ -375,9 +375,9 @@ a:focus-visible, button:focus-visible, [tabindex]:focus-visible {
 }
 
 .badge.accent {
-  background: rgba(0, 245, 212, 0.12);
+  background: rgba(168, 85, 247, 0.12);
   color: var(--accent);
-  border: 1px solid rgba(0, 245, 212, 0.35);
+  border: 1px solid rgba(168, 85, 247, 0.35);
 }
 
 .badge.indigo {
@@ -393,21 +393,21 @@ a:focus-visible, button:focus-visible, [tabindex]:focus-visible {
 }
 
 .badge.warm {
-  background: rgba(255, 158, 0, 0.14);
+  background: rgba(167, 139, 250, 0.14);
   color: var(--accent-warm);
   border: 1px solid var(--border-warm);
 }
 
 .badge.danger {
-  background: rgba(255, 42, 95, 0.14);
+  background: rgba(99, 102, 241, 0.14);
   color: var(--accent-danger);
-  border: 1px solid rgba(255, 42, 95, 0.35);
+  border: 1px solid rgba(99, 102, 241, 0.35);
 }
 
 .badge.success {
-  background: rgba(0, 230, 118, 0.12);
+  background: rgba(56, 189, 248, 0.12);
   color: var(--accent-success);
-  border: 1px solid rgba(0, 230, 118, 0.35);
+  border: 1px solid rgba(56, 189, 248, 0.35);
 }
 
 /* ── Buttons ── */
@@ -417,26 +417,26 @@ a:focus-visible, button:focus-visible, [tabindex]:focus-visible {
   justify-content: center;
   gap: 0.5rem;
   padding: 0.75rem 1.6rem;
-  background: linear-gradient(135deg, var(--accent) 0%, var(--accent-emerald) 100%);
-  color: #040814;
+  background: linear-gradient(135deg, #a855f7 0%, #06b6d4 100%);
+  color: #ffffff;
   font-family: var(--font-heading);
   font-weight: 700;
   font-size: 0.88rem;
   border-radius: 14px;
   border: none;
   cursor: pointer;
-  transition: all 0.25s var(--ease-bounce);
-  box-shadow: 0 4px 20px rgba(0, 245, 212, 0.3);
+  transition: all 0.2s var(--ease-smooth);
+  box-shadow: 0 4px 20px rgba(168, 85, 247, 0.3);
   white-space: nowrap;
 }
 
 .btn-primary:hover {
-  transform: translateY(-2px) scale(1.02);
-  box-shadow: 0 6px 28px rgba(0, 245, 212, 0.45);
+  transform: translateY(-2px);
+  box-shadow: 0 6px 28px rgba(168, 85, 247, 0.45);
 }
 
 .btn-primary:active {
-  transform: translateY(0) scale(0.98);
+  transform: translateY(1px);
 }
 
 .btn-secondary {
@@ -445,7 +445,7 @@ a:focus-visible, button:focus-visible, [tabindex]:focus-visible {
   justify-content: center;
   gap: 0.5rem;
   padding: 0.7rem 1.4rem;
-  background: rgba(13, 24, 46, 0.65);
+  background: rgba(255, 255, 255, 0.85);
   backdrop-filter: var(--glass-blur);
   -webkit-backdrop-filter: var(--glass-blur);
   color: var(--text-1);
@@ -453,21 +453,21 @@ a:focus-visible, button:focus-visible, [tabindex]:focus-visible {
   font-weight: 600;
   font-size: 0.88rem;
   border-radius: 14px;
-  border: 1px solid var(--glass-border);
+  border: 1px solid rgba(168, 85, 247, 0.35);
   cursor: pointer;
-  transition: all 0.25s var(--ease-bounce);
+  transition: all 0.2s var(--ease-smooth);
   white-space: nowrap;
 }
 
 .btn-secondary:hover {
-  background: rgba(0, 245, 212, 0.12);
+  background: rgba(168, 85, 247, 0.12);
   border-color: var(--accent);
   color: var(--accent);
   transform: translateY(-1px);
 }
 
 .btn-secondary:active {
-  transform: translateY(0) scale(0.98);
+  transform: translateY(1px);
 }
 
 /* ── Section Divider ── */
@@ -494,8 +494,8 @@ a:focus-visible, button:focus-visible, [tabindex]:focus-visible {
 
 /* ── Pulse Animation ── */
 @keyframes pulse-glow {
-  0%, 100% { box-shadow: 0 0 0 0 rgba(0, 245, 212, 0.4); }
-  50% { box-shadow: 0 0 0 10px rgba(0, 245, 212, 0); }
+  0%, 100% { box-shadow: 0 0 0 0 rgba(168, 85, 247, 0.4); }
+  50% { box-shadow: 0 0 0 10px rgba(168, 85, 247, 0); }
 }
 
 .pulse-dot {
@@ -532,7 +532,7 @@ a:focus-visible, button:focus-visible, [tabindex]:focus-visible {
 }
 
 /* ── Leaflet dark overrides ── */
-.leaflet-tile-pane { filter: brightness(0.65) contrast(1.15) saturate(0.85); }
+.leaflet-tile-pane { filter: none; }
 .leaflet-control-zoom a {
   background: var(--bg-card) !important;
   color: var(--text-1) !important;

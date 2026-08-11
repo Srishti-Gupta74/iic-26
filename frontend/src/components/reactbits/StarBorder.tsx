@@ -14,7 +14,7 @@ interface StarBorderProps {
 export function StarBorder({
   as: Component = 'div',
   className = '',
-  color = '#00f5d4',
+  color = '#7c3aed',
   speed = '6s',
   children,
   style,

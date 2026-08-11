@@ -23,7 +23,7 @@ export function ShinyText({
     <span
       className={`shiny-text ${disabled ? 'disabled' : ''} ${className}`}
       style={{
-        backgroundImage: 'linear-gradient(120deg, rgba(255, 255, 255, 0.4) 0%, rgba(255, 255, 255, 1) 40%, rgba(255, 255, 255, 0.4) 100%)',
+        backgroundImage: 'linear-gradient(120deg, rgba(30, 41, 59, 1) 0%, rgba(168, 85, 247, 1) 50%, rgba(30, 41, 59, 1) 100%)',
         backgroundSize: '200% 100%',
         WebkitBackgroundClip: 'text',
         WebkitTextFillColor: 'transparent',

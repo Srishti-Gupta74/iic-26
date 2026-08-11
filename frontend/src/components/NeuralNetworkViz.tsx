@@ -24,7 +24,7 @@ const LAYERS: LayerInfo[] = [
     activation: 'Raw Normalized Signals',
     mathFormula: 'X_{t} \\in \\mathbb{R}^{7 \\times 12 \\times 15 \\times 15}',
     description: '7-day sequence of 15×15 spatial patches around each station/grid cell containing satellite AOD, TROPOMI gases, ERA5 met & fire features.',
-    color: '#00e5ff',
+    color: '#38bdf8',
   },
   {
     id: 'conv1',
@@ -35,7 +35,7 @@ const LAYERS: LayerInfo[] = [
     activation: 'BatchNorm + ReLU',
     mathFormula: 'H^{(1)}_t = \\text{ReLU}(\\text{BN}(\\text{Conv2D}(X_t, W_1)))',
     description: 'First spatial feature extractor. 32 filters (3×3 kernel) detect localized emission plumes and spatial gradients.',
-    color: '#00b0ff',
+    color: '#60a5fa',
   },
   {
     id: 'conv2',
@@ -46,7 +46,7 @@ const LAYERS: LayerInfo[] = [
     activation: 'MaxPool(2) + ReLU',
     mathFormula: 'H^{(2)}_t = \\text{MaxPool}(\\text{ReLU}(\\text{BN}(\\text{Conv2D}(H^{(1)}_t, W_2))))',
     description: 'Deeper spatial abstraction. MaxPool reduces spatial dimension while doubling channels to 64 to capture regional aerosol structures.',
-    color: '#3d5aff',
+    color: '#818cf8',
   },
   {
     id: 'embed',
@@ -57,7 +57,7 @@ const LAYERS: LayerInfo[] = [
     activation: 'Linear + Dropout(0.3)',
     mathFormula: 'e_t = \\text{Dropout}(\\text{ReLU}(W_e \\cdot \\text{AvgPool}(H^{(2)}_t)))',
     description: 'Compresses spatial patch into a 128-dimensional latent vector $e_t$ representing the day’s atmospheric spatial state.',
-    color: '#651fff',
+    color: '#7c3aed',
   },
   {
     id: 'lstm',
@@ -68,7 +68,7 @@ const LAYERS: LayerInfo[] = [
     activation: 'Sigmoid / Tanh Gates',
     mathFormula: 'h_t, c_t = \\text{LSTM}(e_t, (h_{t-1}, c_{t-1}))',
     description: 'Maintains temporal memory across 7 days. Forget ($f_t$), input ($i_t$) and output ($o_t$) gates control pollution accumulation vs dispersion memory.',
-    color: '#ffab40',
+    color: '#a78bfa',
   },
   {
     id: 'dense1',
@@ -79,7 +79,7 @@ const LAYERS: LayerInfo[] = [
     activation: 'ReLU',
     mathFormula: 'z = \\text{ReLU}(W_d \\cdot h_T + b_d)',
     description: 'Combines temporal memory state $h_T$ at day 7 to prepare for final multi-pollutant surface concentration regression.',
-    color: '#ff9100',
+    color: '#8b5cf6',
   },
   {
     id: 'output',
@@ -90,17 +90,17 @@ const LAYERS: LayerInfo[] = [
     activation: 'Linear (Positive Surface Concentrations)',
     mathFormula: '\\hat{C} = [\\text{PM}_{2.5}, \\text{PM}_{10}, \\text{NO}_2, \\text{SO}_2, \\text{CO}, \\text{O}_3]^T',
     description: 'Simultaneously predicts surface concentrations for all 6 CPCB criteria pollutants in physical units (µg/m³ and mg/m³).',
-    color: '#ff5252',
+    color: '#6366f1',
   },
 ];
 
 const POLLUTANTS = [
-  { key: 'PM2.5', name: 'Fine Particulate Matter', unit: 'µg/m³', color: '#ff5252', val: '48.2' },
-  { key: 'PM10', name: 'Coarse Particulate Matter', unit: 'µg/m³', color: '#ff9100', val: '92.6' },
-  { key: 'NO₂', name: 'Nitrogen Dioxide', unit: 'µg/m³', color: '#00e5ff', val: '31.4' },
-  { key: 'SO₂', name: 'Sulfur Dioxide', unit: 'µg/m³', color: '#7c4dff', val: '14.8' },
-  { key: 'CO', name: 'Carbon Monoxide', unit: 'mg/m³', color: '#00e676', val: '1.2' },
-  { key: 'O₃', name: 'Surface Ozone', unit: 'µg/m³', color: '#ffd600', val: '42.1' },
+  { key: 'PM2.5', name: 'Fine Particulate Matter', unit: 'µg/m³', color: '#6366f1', val: '48.2' },
+  { key: 'PM10', name: 'Coarse Particulate Matter', unit: 'µg/m³', color: '#8b5cf6', val: '92.6' },
+  { key: 'NO₂', name: 'Nitrogen Dioxide', unit: 'µg/m³', color: '#38bdf8', val: '31.4' },
+  { key: 'SO₂', name: 'Sulfur Dioxide', unit: 'µg/m³', color: '#7c3aed', val: '14.8' },
+  { key: 'CO', name: 'Carbon Monoxide', unit: 'mg/m³', color: '#38bdf8', val: '1.2' },
+  { key: 'O₃', name: 'Surface Ozone', unit: 'µg/m³', color: '#06b6d4', val: '42.1' },
 ];
 
 export function NeuralNetworkViz() {

@@ -75,6 +75,9 @@ export function TiltedCard({
         rotateY,
         position: 'relative',
         borderRadius: '20px',
+        willChange: 'transform',
+        WebkitFontSmoothing: 'antialiased',
+        backfaceVisibility: 'hidden',
         ...style,
       }}
       className={`reactbits-tilted-card ${className}`}

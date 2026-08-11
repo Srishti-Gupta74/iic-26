@@ -45,7 +45,7 @@ export function AQIMap({ height = 480 }: { height?: number }) {
         attributionControl: false,
       });
 
-      L.tileLayer('https://{s}.basemaps.cartocdn.com/dark_all/{z}/{x}/{y}{r}.png', {
+      L.tileLayer('https://{s}.basemaps.cartocdn.com/light_all/{z}/{x}/{y}{r}.png', {
         maxZoom: 19,
       }).addTo(map);
 
@@ -73,14 +73,14 @@ export function AQIMap({ height = 480 }: { height?: number }) {
 
         marker.bindPopup(`
           <div style="font-family: 'Space Grotesk', sans-serif; padding: 4px 0; min-width: 160px;">
-            <div style="font-weight: 600; font-size: 14px; margin-bottom: 6px; color: #e8edf5;">${city.city}</div>
+            <div style="font-weight: 600; font-size: 14px; margin-bottom: 6px; color: #334155;">${city.city}</div>
             <div style="display: flex; justify-content: space-between; margin-bottom: 4px;">
-              <span style="font-family: 'JetBrains Mono', monospace; font-size: 11px; color: #8899b3;">AQI</span>
+              <span style="font-family: 'JetBrains Mono', monospace; font-size: 11px; color: #64748b;">AQI</span>
               <span style="font-weight: 700; color: ${rawColor}; font-size: 14px;">${city.aqi}</span>
             </div>
             <div style="display: flex; justify-content: space-between; margin-bottom: 4px;">
-              <span style="font-family: 'JetBrains Mono', monospace; font-size: 11px; color: #8899b3;">PM2.5</span>
-              <span style="font-size: 12px; color: #e8edf5;">${city.pm25} µg/m³</span>
+              <span style="font-family: 'JetBrains Mono', monospace; font-size: 11px; color: #64748b;">PM2.5</span>
+              <span style="font-size: 12px; color: #334155;">${city.pm25} µg/m³</span>
             </div>
             <div style="
               margin-top: 8px; padding: 3px 8px; border-radius: 4px; text-align: center;
@@ -145,3 +145,5 @@ export function AQIMap({ height = 480 }: { height?: number }) {
     </div>
   );
 }
+
+// Trigger hot reload

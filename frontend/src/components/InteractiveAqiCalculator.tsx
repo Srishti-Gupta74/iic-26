@@ -144,7 +144,7 @@ export function InteractiveAqiCalculator() {
           {/* Governed AQI Output Box */}
           <div style={{
             padding: '1.5rem',
-            background: 'rgba(8, 15, 36, 0.65)',
+            background: 'rgba(241, 245, 249, 0.9)',
             backdropFilter: 'blur(16px)',
             borderRadius: '16px',
             border: `1px solid ${catColor}44`,
