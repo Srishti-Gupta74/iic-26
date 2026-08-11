@@ -1,6 +1,7 @@
 'use client';
 
 import { useEffect, useRef, useState } from 'react';
+import { SpotlightCard } from '@/components/reactbits/SpotlightCard';
 
 interface StatCardProps {
   label: string;
@@ -10,7 +11,7 @@ interface StatCardProps {
   animate?: boolean;
 }
 
-export function StatCard({ label, value, sub, accentColor, animate = true }: StatCardProps) {
+export function StatCard({ label, value, sub, accentColor = 'var(--accent)', animate = true }: StatCardProps) {
   const [displayValue, setDisplayValue] = useState(animate && typeof value === 'number' ? 0 : value);
   const ref = useRef<HTMLDivElement>(null);
   const animated = useRef(false);
@@ -42,7 +43,7 @@ export function StatCard({ label, value, sub, accentColor, animate = true }: Sta
 
         requestAnimationFrame(tick);
       },
-      { threshold: 0.5 }
+      { threshold: 0.3 }
     );
 
     observer.observe(el);
@@ -50,19 +51,19 @@ export function StatCard({ label, value, sub, accentColor, animate = true }: Sta
   }, [value, animate]);
 
   return (
-    <div ref={ref} className="stat-card" style={accentColor ? {
-      '--card-accent': accentColor,
-    } as React.CSSProperties : undefined}>
-      <div className="stat-label">{label}</div>
-      <div className="stat-value" style={accentColor ? { color: accentColor } : undefined}>
-        {typeof displayValue === 'number' ? displayValue.toLocaleString() : displayValue}
-      </div>
-      {sub && <div className="stat-sub">{sub}</div>}
-      {accentColor && (
-        <style jsx>{`
-          .stat-card::after { background: linear-gradient(90deg, ${accentColor}, transparent) !important; }
-        `}</style>
-      )}
+    <div ref={ref}>
+      <SpotlightCard
+        className="stat-card"
+        spotlightColor={`${accentColor}22`}
+        borderColor={`${accentColor}66`}
+        style={{ padding: '1.25rem 1.5rem' }}
+      >
+        <div className="stat-label">{label}</div>
+        <div className="stat-value" style={{ color: accentColor }}>
+          {typeof displayValue === 'number' ? displayValue.toLocaleString() : displayValue}
+        </div>
+        {sub && <div className="stat-sub">{sub}</div>}
+      </SpotlightCard>
     </div>
   );
 }
@@ -106,13 +107,15 @@ export function AqiLegend({ compact }: AqiLegendProps) {
           <span style={{
             width: compact ? '10px' : '12px',
             height: compact ? '10px' : '12px',
-            borderRadius: '3px',
+            borderRadius: '4px',
             background: s.color,
             display: 'block',
+            boxShadow: `0 0 8px ${s.color}66`,
           }} />
           <span className="mono" style={{
-            fontSize: compact ? '0.6rem' : '0.7rem',
-            color: 'var(--text-3)',
+            fontSize: compact ? '0.62rem' : '0.72rem',
+            color: 'var(--text-2)',
+            fontWeight: 500,
           }}>
             {s.label} {!compact && `(${s.range})`}
           </span>

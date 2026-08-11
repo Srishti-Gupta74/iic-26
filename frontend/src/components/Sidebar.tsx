@@ -3,6 +3,8 @@
 import { useState } from 'react';
 import Link from 'next/link';
 import { usePathname } from 'next/navigation';
+import { DecryptedText } from '@/components/reactbits/DecryptedText';
+import { GlassBadge } from '@/components/reactbits/GlassBadge';
 
 const NAV_ITEMS = [
   { href: '/', label: 'Overview', icon: 'home' },
@@ -50,37 +52,41 @@ export function Sidebar() {
 
   return (
     <>
-      {/* Mobile header */}
+      {/* Mobile Header */}
       <header className="mobile-header" style={{
         display: 'none',
         position: 'fixed',
         top: 0,
         left: 0,
         right: 0,
-        height: '60px',
-        background: 'var(--bg-secondary)',
-        borderBottom: '1px solid var(--border)',
+        height: '64px',
+        background: 'rgba(8, 15, 36, 0.85)',
+        backdropFilter: 'blur(20px)',
+        WebkitBackdropFilter: 'blur(20px)',
+        borderBottom: '1px solid var(--glass-border)',
         zIndex: 1001,
-        padding: '0 1rem',
+        padding: '0 1.25rem',
         alignItems: 'center',
         justifyContent: 'space-between',
       }}>
         <div style={{ display: 'flex', alignItems: 'center', gap: '0.75rem' }}>
           <div style={{
-            width: '32px', height: '32px', borderRadius: '8px',
-            background: 'linear-gradient(135deg, var(--accent), #0091ea)',
+            width: '34px', height: '34px', borderRadius: '10px',
+            background: 'linear-gradient(135deg, var(--accent), var(--accent-indigo))',
             display: 'flex', alignItems: 'center', justifyContent: 'center',
+            boxShadow: '0 2px 14px rgba(0, 245, 212, 0.35)',
           }}>
-            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#060d1b" strokeWidth="2.5">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#040814" strokeWidth="2.5">
               <circle cx="12" cy="12" r="10" /><path d="M12 2a7 7 0 017 7" />
             </svg>
           </div>
-          <span style={{ fontFamily: 'var(--font-heading)', fontWeight: 600, fontSize: '1rem', color: 'var(--text-1)' }}>
+          <span style={{ fontFamily: 'var(--font-heading)', fontWeight: 700, fontSize: '1rem', color: 'var(--text-1)' }}>
             Antariksh Drishti
           </span>
         </div>
         <button
           onClick={() => setMobileOpen(!mobileOpen)}
+          aria-label="Toggle menu"
           style={{
             background: 'none', border: 'none', color: 'var(--text-1)', cursor: 'pointer',
             padding: '0.5rem',
@@ -96,19 +102,20 @@ export function Sidebar() {
         </button>
       </header>
 
-      {/* Mobile overlay */}
+      {/* Mobile Overlay */}
       {mobileOpen && (
         <div
           onClick={() => setMobileOpen(false)}
           style={{
-            position: 'fixed', inset: 0, background: 'rgba(0,0,0,0.5)',
+            position: 'fixed', inset: 0, background: 'rgba(0,0,0,0.6)',
+            backdropFilter: 'blur(4px)',
             zIndex: 1002, display: 'none',
           }}
           className="mobile-overlay"
         />
       )}
 
-      {/* Sidebar */}
+      {/* Glass Sidebar */}
       <aside
         style={{
           position: 'fixed',
@@ -116,11 +123,14 @@ export function Sidebar() {
           left: 0,
           bottom: 0,
           width: 'var(--sidebar-width)',
-          background: 'var(--bg-secondary)',
-          borderRight: '1px solid var(--border)',
+          background: 'rgba(8, 15, 36, 0.75)',
+          backdropFilter: 'blur(24px) saturate(180%)',
+          WebkitBackdropFilter: 'blur(24px) saturate(180%)',
+          borderRight: '1px solid var(--glass-border)',
           display: 'flex',
           flexDirection: 'column',
           zIndex: 1003,
+          boxShadow: 'inset -1px 0 1px 0 rgba(255, 255, 255, 0.05), 10px 0 30px rgba(0,0,0,0.4)',
           transition: 'transform 0.3s var(--ease-out)',
         }}
         className={`sidebar ${mobileOpen ? 'sidebar-open' : ''}`}
@@ -128,22 +138,23 @@ export function Sidebar() {
         {/* Logo */}
         <div style={{
           padding: '1.5rem 1.25rem',
-          borderBottom: '1px solid var(--border)',
+          borderBottom: '1px solid var(--glass-border)',
           display: 'flex',
           alignItems: 'center',
           gap: '0.75rem',
         }}>
           <div style={{
-            width: '36px',
-            height: '36px',
-            borderRadius: '10px',
-            background: 'linear-gradient(135deg, var(--accent), #0091ea)',
+            width: '38px',
+            height: '38px',
+            borderRadius: '12px',
+            background: 'linear-gradient(135deg, var(--accent), var(--accent-indigo))',
             display: 'flex',
             alignItems: 'center',
             justifyContent: 'center',
-            boxShadow: '0 2px 12px rgba(0, 229, 255, 0.3)',
+            boxShadow: '0 4px 18px rgba(0, 245, 212, 0.35)',
+            border: '1px solid rgba(255, 255, 255, 0.2)',
           }}>
-            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#060d1b" strokeWidth="2.5">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#040814" strokeWidth="2.5">
               <circle cx="12" cy="12" r="10" /><path d="M12 2a7 7 0 017 7" />
             </svg>
           </div>
@@ -151,7 +162,7 @@ export function Sidebar() {
             <div style={{
               fontFamily: 'var(--font-heading)',
               fontWeight: 700,
-              fontSize: '0.95rem',
+              fontSize: '1rem',
               color: 'var(--text-1)',
               lineHeight: 1.2,
             }}>
@@ -159,19 +170,19 @@ export function Sidebar() {
             </div>
             <div style={{
               fontFamily: 'var(--font-mono)',
-              fontSize: '0.6rem',
+              fontSize: '0.62rem',
               color: 'var(--text-3)',
               letterSpacing: '0.08em',
               textTransform: 'uppercase',
-              marginTop: '2px',
+              marginTop: '3px',
             }}>
-              AQI · HCHO · India
+              <DecryptedText text="AQI · HCHO · INDIA" speed={30} animateOn="mount" />
             </div>
           </div>
         </div>
 
-        {/* Navigation */}
-        <nav style={{ flex: 1, padding: '1rem 0.75rem', display: 'flex', flexDirection: 'column', gap: '4px' }}>
+        {/* Navigation Links */}
+        <nav style={{ flex: 1, padding: '1.25rem 0.75rem', display: 'flex', flexDirection: 'column', gap: '6px' }}>
           {NAV_ITEMS.map((item) => {
             const isActive = pathname === item.href;
             return (
@@ -183,19 +194,22 @@ export function Sidebar() {
                   display: 'flex',
                   alignItems: 'center',
                   gap: '0.75rem',
-                  padding: '0.65rem 0.85rem',
-                  borderRadius: '10px',
+                  padding: '0.7rem 0.9rem',
+                  borderRadius: '12px',
                   fontFamily: 'var(--font-body)',
-                  fontSize: '0.85rem',
-                  fontWeight: isActive ? 500 : 400,
+                  fontSize: '0.88rem',
+                  fontWeight: isActive ? 600 : 400,
                   color: isActive ? 'var(--accent)' : 'var(--text-2)',
-                  background: isActive ? 'var(--accent-dim)' : 'transparent',
-                  border: isActive ? '1px solid rgba(0, 229, 255, 0.15)' : '1px solid transparent',
-                  transition: 'all 0.2s var(--ease-smooth)',
+                  background: isActive ? 'rgba(0, 245, 212, 0.10)' : 'transparent',
+                  border: isActive ? '1px solid rgba(0, 245, 212, 0.28)' : '1px solid transparent',
+                  boxShadow: isActive ? 'inset 0 1px 1px rgba(255, 255, 255, 0.15), 0 4px 16px rgba(0, 245, 212, 0.15)' : 'none',
+                  transition: 'all 0.25s var(--ease-bounce)',
                   textDecoration: 'none',
                 }}
               >
-                <span style={{ opacity: isActive ? 1 : 0.6 }}>{ICONS[item.icon]}</span>
+                <span style={{ color: isActive ? 'var(--accent)' : 'var(--text-3)', transition: 'color 0.2s' }}>
+                  {ICONS[item.icon]}
+                </span>
                 {item.label}
                 {isActive && (
                   <div style={{
@@ -204,7 +218,7 @@ export function Sidebar() {
                     height: '6px',
                     borderRadius: '50%',
                     background: 'var(--accent)',
-                    boxShadow: '0 0 8px var(--accent)',
+                    boxShadow: '0 0 10px var(--accent)',
                   }} />
                 )}
               </Link>
@@ -212,14 +226,15 @@ export function Sidebar() {
           })}
         </nav>
 
-        {/* Footer */}
+        {/* Footer info */}
         <div style={{
-          padding: '1rem 1.25rem',
-          borderTop: '1px solid var(--border)',
+          padding: '1.25rem',
+          borderTop: '1px solid var(--glass-border)',
+          background: 'rgba(4, 8, 20, 0.4)',
         }}>
           <div style={{
             fontFamily: 'var(--font-mono)',
-            fontSize: '0.6rem',
+            fontSize: '0.62rem',
             color: 'var(--text-3)',
             letterSpacing: '0.06em',
             lineHeight: 1.6,
@@ -227,22 +242,10 @@ export function Sidebar() {
             ISRO · Bharatiya Antariksh
             <br />Hackathon 2026 · Challenge 03
           </div>
-          <div style={{
-            display: 'flex',
-            alignItems: 'center',
-            gap: '0.4rem',
-            marginTop: '0.5rem',
-          }}>
-            <div className="pulse-dot" />
-            <span style={{
-              fontFamily: 'var(--font-mono)',
-              fontSize: '0.6rem',
-              color: 'var(--accent)',
-              letterSpacing: '0.1em',
-              textTransform: 'uppercase',
-            }}>
-              System Active
-            </span>
+          <div style={{ marginTop: '0.6rem' }}>
+            <GlassBadge variant="cyan" pulse={true}>
+              SYSTEM ACTIVE
+            </GlassBadge>
           </div>
         </div>
       </aside>
