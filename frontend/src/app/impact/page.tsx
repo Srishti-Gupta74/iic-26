@@ -51,7 +51,7 @@ export default function ImpactPage() {
 
       {/* Policy Action Board */}
       <section>
-        <div className="label" style={{ color: 'var(--accent-warm)', marginBottom: '0.5rem' }}>DECISION LAYER</div>
+        <div className="label" style={{ color: 'var(--accent)', marginBottom: '0.5rem' }}>DECISION LAYER</div>
         <h2 className="heading-md gradient-text" style={{ marginBottom: '1.5rem' }}>Policy action board.</h2>
         <PolicyCards />
       </section>
@@ -108,7 +108,7 @@ export default function ImpactPage() {
 
       {/* Future Applications */}
       <section>
-        <div className="label" style={{ color: 'var(--accent-success)', marginBottom: '0.5rem' }}>THE REACH</div>
+        <div className="label" style={{ color: 'var(--accent)', marginBottom: '0.5rem' }}>THE REACH</div>
         <h2 className="heading-md gradient-text">From orbit to policy.</h2>
         <p className="body-md" style={{ maxWidth: '500px', marginTop: '0.5rem', marginBottom: '1.5rem' }}>
           Applications that extend satellite-derived air quality intelligence into policy and public health.

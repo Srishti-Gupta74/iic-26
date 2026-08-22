@@ -61,7 +61,7 @@ export function Sidebar() {
         left: 0,
         right: 0,
         height: '64px',
-        background: 'rgba(255, 255, 255, 0.92)',
+        background: 'var(--bg-glass)',
         backdropFilter: 'blur(20px)',
         WebkitBackdropFilter: 'blur(20px)',
         borderBottom: '1px solid var(--glass-border)',
@@ -75,7 +75,7 @@ export function Sidebar() {
             width: '38px',
             height: '38px',
             borderRadius: '12px',
-            background: '#faf5ff', // light purple background
+            background: 'rgba(168, 85, 247, 0.15)', // light purple background
             display: 'flex',
             alignItems: 'center',
             justifyContent: 'center',
@@ -83,7 +83,7 @@ export function Sidebar() {
           }}>
             <Satellite size={22} color="#a855f7" strokeWidth={2.5} />
           </div>
-          <span style={{ fontFamily: 'var(--font-heading)', fontWeight: 700, fontSize: '1.2rem', color: '#1e293b' }}>
+          <span style={{ fontFamily: 'var(--font-heading)', fontWeight: 700, fontSize: '1.2rem', color: '#ffffff' }}>
             Antariksh <span style={{ color: '#a855f7' }}>Drishti</span>
           </span>
         </div>
@@ -126,7 +126,7 @@ export function Sidebar() {
           left: 0,
           bottom: 0,
           width: 'var(--sidebar-width)',
-          background: 'rgba(255, 255, 255, 0.88)',
+          background: 'var(--bg-glass)',
           backdropFilter: 'blur(24px) saturate(180%)',
           WebkitBackdropFilter: 'blur(24px) saturate(180%)',
           borderRight: '1px solid var(--glass-border)',
@@ -150,7 +150,7 @@ export function Sidebar() {
             width: '38px',
             height: '38px',
             borderRadius: '12px',
-            background: '#faf5ff',
+            background: 'rgba(168, 85, 247, 0.15)',
             display: 'flex',
             alignItems: 'center',
             justifyContent: 'center',
@@ -163,7 +163,7 @@ export function Sidebar() {
               fontFamily: 'var(--font-heading)',
               fontWeight: 700,
               fontSize: '1.2rem',
-              color: '#1e293b',
+              color: '#ffffff',
               lineHeight: 1.2,
             }}>
               Antariksh <span style={{ color: '#a855f7' }}>Drishti</span>
@@ -176,7 +176,7 @@ export function Sidebar() {
               textTransform: 'uppercase',
               marginTop: '3px',
             }}>
-              <DecryptedText text="AQI · HCHO · INDIA" speed={30} animateOn="mount" />
+              <DecryptedText text="AQI • HCHO • INDIA" speed={30} animateOn="mount" />
             </div>
           </div>
         </div>
@@ -230,7 +230,7 @@ export function Sidebar() {
         <div style={{
           padding: '1.25rem',
           borderTop: '1px solid var(--glass-border)',
-          background: 'rgba(241, 245, 249, 0.6)',
+          background: 'rgba(255, 255, 255, 0.02)',
         }}>
           <div style={{
             fontFamily: 'var(--font-mono)',
@@ -262,3 +262,4 @@ export function Sidebar() {
     </>
   );
 }
+

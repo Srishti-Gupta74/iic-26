@@ -56,7 +56,7 @@ const LAYERS: LayerInfo[] = [
     params: '8,320 params',
     activation: 'Linear + Dropout(0.3)',
     mathFormula: 'e_t = \\text{Dropout}(\\text{ReLU}(W_e \\cdot \\text{AvgPool}(H^{(2)}_t)))',
-    description: 'Compresses spatial patch into a 128-dimensional latent vector $e_t$ representing the day’s atmospheric spatial state.',
+    description: 'Compresses spatial patch into a 128-dimensional latent vector e(t) representing the day’s atmospheric spatial state.',
     color: '#7c3aed',
   },
   {
@@ -67,7 +67,7 @@ const LAYERS: LayerInfo[] = [
     params: '263,168 params',
     activation: 'Sigmoid / Tanh Gates',
     mathFormula: 'h_t, c_t = \\text{LSTM}(e_t, (h_{t-1}, c_{t-1}))',
-    description: 'Maintains temporal memory across 7 days. Forget ($f_t$), input ($i_t$) and output ($o_t$) gates control pollution accumulation vs dispersion memory.',
+    description: 'Maintains temporal memory across 7 days. Forget (f_t), input (i_t) and output (o_t) gates control pollution accumulation vs dispersion memory.',
     color: '#a78bfa',
   },
   {
@@ -78,7 +78,7 @@ const LAYERS: LayerInfo[] = [
     params: '8,256 params',
     activation: 'ReLU',
     mathFormula: 'z = \\text{ReLU}(W_d \\cdot h_T + b_d)',
-    description: 'Combines temporal memory state $h_T$ at day 7 to prepare for final multi-pollutant surface concentration regression.',
+    description: 'Combines temporal memory state h(T) at day 7 to prepare for final multi-pollutant surface concentration regression.',
     color: '#8b5cf6',
   },
   {

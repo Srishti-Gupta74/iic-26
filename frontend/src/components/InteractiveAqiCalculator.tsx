@@ -45,33 +45,33 @@ export function InteractiveAqiCalculator() {
   const finalAqi = Math.max(subPm25, subPm10, subNo2);
 
   let category = 'Good';
-  let catColor = 'var(--aqi-good)';
+  let catColor = '#38bdf8';
   let badgeVariant: 'emerald' | 'amber' | 'coral' | 'cyan' = 'emerald';
   let advice = 'Air quality is satisfactory. Enjoy outdoor activities!';
 
   if (finalAqi > 400) {
     category = 'Severe';
-    catColor = 'var(--aqi-severe)';
+    catColor = '#ffffff';
     badgeVariant = 'coral';
     advice = 'Emergency conditions. Avoid all outdoor physical activity; wear N95 mask indoors.';
   } else if (finalAqi > 300) {
     category = 'Very Poor';
-    catColor = 'var(--aqi-verypoor)';
+    catColor = '#e9d5ff';
     badgeVariant = 'coral';
     advice = 'Respiratory illness risk on prolonged exposure. Avoid strenuous outdoor activity.';
   } else if (finalAqi > 200) {
     category = 'Poor';
-    catColor = 'var(--aqi-poor)';
+    catColor = '#c084fc';
     badgeVariant = 'amber';
     advice = 'Breathing discomfort to most people on prolonged exposure. Limit outdoor exertion.';
   } else if (finalAqi > 100) {
     category = 'Moderate';
-    catColor = 'var(--aqi-moderate)';
+    catColor = '#a855f7';
     badgeVariant = 'amber';
     advice = 'Acceptable air quality; sensitive individuals may experience slight irritation.';
   } else if (finalAqi > 50) {
     category = 'Satisfactory';
-    catColor = 'var(--aqi-satisfactory)';
+    catColor = '#818cf8';
     badgeVariant = 'emerald';
     advice = 'Minor breathing discomfort to sensitive people.';
   }
@@ -95,14 +95,14 @@ export function InteractiveAqiCalculator() {
             <div>
               <div style={{ display: 'flex', justifyContent: 'space-between', marginBottom: '0.4rem' }} className="mono">
                 <span style={{ fontSize: '0.78rem', color: 'var(--text-1)', fontWeight: 600 }}>PM₂.₅ Concentration</span>
-                <span style={{ fontSize: '0.78rem', color: 'var(--accent-danger)' }}>{pm25} µg/m³ (Sub-index: {subPm25})</span>
+                <span style={{ fontSize: '0.78rem', color: '#e9d5ff' }}>{pm25} µg/m³ (Sub-index: {subPm25})</span>
               </div>
               <input
                 type="range" min={0} max={350} value={pm25}
                 onChange={(e) => setPm25(Number(e.target.value))}
                 style={{
                   width: '100%', height: '6px', borderRadius: '3px', appearance: 'none',
-                  background: `linear-gradient(90deg, var(--accent) 0%, var(--accent-danger) ${(pm25 / 350) * 100}%, rgba(255,255,255,0.1) 0%)`,
+                  background: `linear-gradient(90deg, var(--accent) 0%, #e9d5ff ${(pm25 / 350) * 100}%, rgba(255,255,255,0.1) 0%)`,
                   outline: 'none', cursor: 'pointer',
                 }}
               />
@@ -111,14 +111,14 @@ export function InteractiveAqiCalculator() {
             <div>
               <div style={{ display: 'flex', justifyContent: 'space-between', marginBottom: '0.4rem' }} className="mono">
                 <span style={{ fontSize: '0.78rem', color: 'var(--text-1)', fontWeight: 600 }}>PM₁₀ Concentration</span>
-                <span style={{ fontSize: '0.78rem', color: 'var(--accent-warm)' }}>{pm10} µg/m³ (Sub-index: {subPm10})</span>
+                <span style={{ fontSize: '0.78rem', color: '#a855f7' }}>{pm10} µg/m³ (Sub-index: {subPm10})</span>
               </div>
               <input
                 type="range" min={0} max={500} value={pm10}
                 onChange={(e) => setPm10(Number(e.target.value))}
                 style={{
                   width: '100%', height: '6px', borderRadius: '3px', appearance: 'none',
-                  background: `linear-gradient(90deg, var(--accent) 0%, var(--accent-warm) ${(pm10 / 500) * 100}%, rgba(255,255,255,0.1) 0%)`,
+                  background: `linear-gradient(90deg, var(--accent) 0%, #a855f7 ${(pm10 / 500) * 100}%, rgba(255,255,255,0.1) 0%)`,
                   outline: 'none', cursor: 'pointer',
                 }}
               />
@@ -127,14 +127,14 @@ export function InteractiveAqiCalculator() {
             <div>
               <div style={{ display: 'flex', justifyContent: 'space-between', marginBottom: '0.4rem' }} className="mono">
                 <span style={{ fontSize: '0.78rem', color: 'var(--text-1)', fontWeight: 600 }}>NO₂ Concentration</span>
-                <span style={{ fontSize: '0.78rem', color: 'var(--accent-cyan)' }}>{no2} µg/m³ (Sub-index: {subNo2})</span>
+                <span style={{ fontSize: '0.78rem', color: '#38bdf8' }}>{no2} µg/m³ (Sub-index: {subNo2})</span>
               </div>
               <input
                 type="range" min={0} max={300} value={no2}
                 onChange={(e) => setNo2(Number(e.target.value))}
                 style={{
                   width: '100%', height: '6px', borderRadius: '3px', appearance: 'none',
-                  background: `linear-gradient(90deg, var(--accent) 0%, var(--accent-cyan) ${(no2 / 300) * 100}%, rgba(255,255,255,0.1) 0%)`,
+                  background: `linear-gradient(90deg, var(--accent) 0%, #38bdf8 ${(no2 / 300) * 100}%, rgba(255,255,255,0.1) 0%)`,
                   outline: 'none', cursor: 'pointer',
                 }}
               />
@@ -144,7 +144,7 @@ export function InteractiveAqiCalculator() {
           {/* Governed AQI Output Box */}
           <div style={{
             padding: '1.5rem',
-            background: 'rgba(241, 245, 249, 0.9)',
+            background: 'rgba(0, 0, 0, 0.4)',
             backdropFilter: 'blur(16px)',
             borderRadius: '16px',
             border: `1px solid ${catColor}44`,

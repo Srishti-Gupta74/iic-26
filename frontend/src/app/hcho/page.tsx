@@ -153,11 +153,7 @@ export default function HCHOPage() {
 
       {/* Header */}
       <div className="page-header">
-        <div style={{ display: 'flex', alignItems: 'center', gap: '0.75rem', flexWrap: 'wrap' }}>
-          <GlassBadge variant="amber">TROPOMI HCHO Column</GlassBadge>
-          <GlassBadge variant="coral">PHV Hotspots (Percentage Higher than Vicinity)</GlassBadge>
-          <GlassBadge variant="indigo">Getis-Ord Gi* Spatial Statistics</GlassBadge>
-        </div>
+        
         <h1 className="heading-lg gradient-text" style={{ marginTop: '0.65rem' }}>
           Formaldehyde &{' '}
           <span className="gradient-text-warm">
@@ -225,36 +221,67 @@ export default function HCHOPage() {
 
       {/* Source Attribution & Fire Correlation */}
       <section>
-        <div className="label" style={{ color: 'var(--accent-warm)', marginBottom: '0.5rem' }}>SOURCE ATTRIBUTION</div>
+        <div className="label" style={{ color: 'var(--accent)', marginBottom: '0.5rem' }}>SOURCE ATTRIBUTION</div>
         <h2 className="heading-md gradient-text">Regional Source Attribution & Fire Dynamics.</h2>
 
         <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: '1.5rem', marginTop: '1.5rem' }}>
           <div style={{ display: 'flex', flexDirection: 'column', gap: '0.85rem' }}>
-            {Object.entries(SOURCE_REGIONS).map(([region, data]) => (
-              <SpotlightCard key={region} spotlightColor={`${data.color}20`} borderColor={`${data.color}55`}>
-                <div style={{ padding: '1.25rem' }}>
-                  <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'start' }}>
-                    <h3 className="heading-sm">{region}</h3>
-                    <GlassBadge variant={data.variant}>
-                      {data.level}
-                    </GlassBadge>
+            {Object.entries(SOURCE_REGIONS).map(([region, data], i) => (
+              <div key={region} style={{
+                position: 'relative',
+                padding: '1.25rem 1.25rem 1.25rem 2.5rem',
+                borderLeft: `2px solid ${data.color}`,
+                background: 'linear-gradient(90deg, rgba(255,255,255,0.02) 0%, transparent 100%)',
+                marginBottom: '0.25rem',
+                borderTopRightRadius: '8px',
+                borderBottomRightRadius: '8px',
+              }}>
+                {/* Glowing Crosshair Node */}
+                <div style={{
+                  position: 'absolute', left: '-5px', top: '1.5rem',
+                  width: '8px', height: '8px',
+                  background: 'var(--bg-base)', border: `2px solid ${data.color}`,
+                  borderRadius: '50%', boxShadow: `0 0 10px ${data.color}`
+                }} />
+                
+                <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: '0.5rem' }}>
+                  <h3 className="heading-sm" style={{ color: 'var(--text-1)', letterSpacing: '0.05em' }}>{region}</h3>
+                  <div className="mono" style={{ fontSize: '0.65rem', color: data.color, border: `1px solid ${data.color}40`, padding: '0.2rem 0.5rem', borderRadius: '4px' }}>
+                    {data.level.toUpperCase()}
                   </div>
-                  <div className="metric-bar" style={{ marginTop: '0.85rem' }}>
-                    <div className="fill" style={{
-                      width: `${data.contribution}%`,
-                      background: `linear-gradient(90deg, ${data.color}88, ${data.color})`,
-                    }} />
+                </div>
+
+                {/* Segmented Cyber Meter */}
+                <div style={{ display: 'flex', alignItems: 'center', gap: '0.75rem', marginBottom: '0.75rem' }}>
+                  <div className="mono" style={{ fontSize: '0.75rem', color: 'var(--text-1)', fontWeight: 700, width: '40px' }}>
+                    {data.contribution}%
                   </div>
-                  <div className="mono" style={{ fontSize: '0.7rem', color: 'var(--text-3)', marginTop: '0.45rem' }}>
-                    {data.contribution}% contribution
-                  </div>
-                  <div style={{ marginTop: '0.75rem', display: 'flex', flexWrap: 'wrap', gap: '0.4rem' }}>
-                    {data.sources.map((s) => (
-                      <GlassBadge key={s} variant="cyan" style={{ fontSize: '0.58rem', padding: '0.2rem 0.55rem' }}>{s}</GlassBadge>
+                  <div style={{ display: 'flex', gap: '2px', flex: 1 }}>
+                    {[...Array(20)].map((_, idx) => (
+                      <div key={idx} style={{
+                        height: '6px', flex: 1,
+                        background: idx < (data.contribution / 5) ? data.color : 'rgba(255,255,255,0.05)',
+                        boxShadow: idx < (data.contribution / 5) ? `0 0 4px ${data.color}` : 'none',
+                        borderRadius: '1px'
+                      }} />
                     ))}
                   </div>
                 </div>
-              </SpotlightCard>
+
+                {/* Targeting Nodes (Sources) */}
+                <div style={{ display: 'flex', flexWrap: 'wrap', gap: '0.5rem' }}>
+                  {data.sources.map((s) => (
+                    <div key={s} className="mono" style={{ 
+                      fontSize: '0.6rem', color: 'var(--text-3)',
+                      display: 'flex', alignItems: 'center', gap: '0.3rem',
+                      background: 'rgba(0,0,0,0.3)', padding: '0.25rem 0.5rem', borderRadius: '3px',
+                      border: '1px solid rgba(255,255,255,0.05)'
+                    }}>
+                      <span style={{ color: data.color }}>■</span> {s.toUpperCase()}
+                    </div>
+                  ))}
+                </div>
+              </div>
             ))}
           </div>
           <CorrelationBarChart />

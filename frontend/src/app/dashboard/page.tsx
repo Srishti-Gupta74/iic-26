@@ -1,11 +1,12 @@
 'use client';
 
 import { motion } from 'framer-motion';
-import { StatCard, AqiLegend } from '@/components/StatCard';
+import { DashboardTelemetryHeader } from '@/components/DashboardTelemetryHeader';
+import { AqiLegend } from '@/components/StatCard';
 import { AQIMap } from '@/components/AQIMap';
 import { CityRankings } from '@/components/CityRankings';
 import { LiveTelemetryTicker } from '@/components/LiveTelemetryTicker';
-import { DiurnalDiurnalLineChart } from '@/components/DataCharts';
+import { SciFiDiurnalCurve } from '@/components/SciFiDiurnalCurve';
 import { InteractiveAqiCalculator } from '@/components/InteractiveAqiCalculator';
 import { SpotlightCard } from '@/components/reactbits/SpotlightCard';
 import { ShinyText } from '@/components/reactbits/ShinyText';
@@ -41,12 +42,9 @@ export default function DashboardPage() {
       </div>
 
       {/* Top Stats Grid */}
-      <div className="content-grid cols-4" style={{ marginBottom: '1.75rem' }}>
-        <StatCard label="National Mean AQI" value={158} sub="Moderate category" accentColor="var(--aqi-moderate)" />
-        <StatCard label="Worst Station" value="Delhi" sub="AQI 376 — Severe" accentColor="var(--aqi-severe)" animate={false} />
-        <StatCard label="Stations Validated" value={161} sub="CPCB CAAQMS Network" accentColor="var(--accent)" />
-        <StatCard label="Pollutants Tracked" value={6} sub="PM2.5 PM10 NO₂ SO₂ CO O₃" accentColor="var(--accent-success)" />
-      </div>
+      <div style={{ marginBottom: '2rem' }}>
+          <DashboardTelemetryHeader />
+        </div>
 
       {/* Map + City Rankings Grid */}
       <div style={{ display: 'grid', gridTemplateColumns: '1.5fr 1fr', gap: '1.5rem', marginBottom: '1.75rem' }}>
@@ -76,11 +74,7 @@ export default function DashboardPage() {
           transition={{ duration: 0.5 }}
           whileHover={{ scale: 1.01 }}
         >
-          <SpotlightCard spotlightColor="rgba(124, 58, 237, 0.12)" borderColor="rgba(124, 58, 237, 0.35)">
-            <div style={{ padding: '1.75rem' }}>
-              <DiurnalDiurnalLineChart />
-            </div>
-          </SpotlightCard>
+          <SciFiDiurnalCurve />
         </motion.div>
       </section>
 
@@ -134,3 +128,4 @@ export default function DashboardPage() {
     </AuroraBackground>
   );
 }
+

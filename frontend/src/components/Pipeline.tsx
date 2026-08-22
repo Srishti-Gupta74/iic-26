@@ -41,7 +41,7 @@ function edgePath(x1: number, y1: number, x2: number, y2: number) {
 const EDGES = [
   ...INPUTS.map((inp) => ({ id: `edge-${inp.id}`, path: edgePath(160, inp.y, 300, 230), color: inp.color })),
   { id: 'edge-fusion-pre', path: edgePath(420, 230, 480, 230), color: 'var(--accent)' },
-  { id: 'edge-pre-ml', path: edgePath(600, 230, 660, 230), color: 'var(--accent-purple)' },
+  { id: 'edge-pre-ml', path: edgePath(600, 230, 660, 230), color: 'var(--accent-indigo)' },
   { id: 'edge-ml-aqi', path: edgePath(780, 230, 860, 150), color: 'var(--accent-success)' },
   { id: 'edge-ml-hot', path: edgePath(780, 230, 860, 310), color: 'var(--accent-danger)' },
 ];

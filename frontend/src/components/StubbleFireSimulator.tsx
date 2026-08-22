@@ -16,7 +16,7 @@ export function StubbleFireSimulator() {
     <div className="frost-card no-hover" style={{ padding: '1.5rem' }}>
       <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', marginBottom: '1rem' }}>
         <div>
-          <div className="label" style={{ color: 'var(--accent-warm)' }}>PLUME ADVECTION SIMULATOR</div>
+          <div className="label" style={{ color: 'var(--accent)' }}>PLUME ADVECTION SIMULATOR</div>
           <h3 className="heading-sm" style={{ marginTop: '0.2rem' }}>Indo-Gangetic Transport & Fire Impact</h3>
         </div>
         <span className="badge warm">
@@ -46,14 +46,14 @@ export function StubbleFireSimulator() {
           <div>
             <div style={{ display: 'flex', justifyContent: 'space-between', marginBottom: '0.3rem' }} className="mono">
               <span style={{ fontSize: '0.75rem', color: 'var(--text-1)' }}>Fire Pixel Density (VIIRS FRP)</span>
-              <span style={{ fontSize: '0.75rem', color: 'var(--accent-warm)' }}>{fireIntensity}% Density ({Math.round(fireIntensity * 10)} Fires)</span>
+              <span style={{ fontSize: '0.75rem', color: 'var(--accent)' }}>{fireIntensity}% Density ({Math.round(fireIntensity * 10)} Fires)</span>
             </div>
             <input
               type="range" min={10} max={100} value={fireIntensity}
               onChange={(e) => setFireIntensity(Number(e.target.value))}
               style={{
                 width: '100%', height: '6px', borderRadius: '3px', appearance: 'none',
-                background: `linear-gradient(90deg, var(--accent-warm) 0%, var(--accent-danger) ${fireIntensity}%, var(--border) 0%)`,
+                background: `linear-gradient(90deg, var(--accent) 0%, var(--accent-light) ${fireIntensity}%, var(--border) 0%)`,
                 outline: 'none', cursor: 'pointer',
               }}
             />
@@ -100,7 +100,7 @@ export function StubbleFireSimulator() {
         }}>
           <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
             <span className="label" style={{ fontSize: '0.62rem' }}>SIMULATED RECEPTOR SIGNAL</span>
-            <span className="mono" style={{ fontSize: '0.65rem', color: 'var(--accent-warm)' }}>
+            <span className="mono" style={{ fontSize: '0.65rem', color: 'var(--accent)' }}>
               Delhi Receptor Target
             </span>
           </div>
@@ -114,13 +114,13 @@ export function StubbleFireSimulator() {
             </div>
             <div style={{ textAlign: 'center', padding: '0.5rem', background: 'var(--bg-primary)', borderRadius: '8px' }}>
               <div className="label" style={{ fontSize: '0.55rem' }}>HCHO COLUMN</div>
-              <div className="heading-md" style={{ color: 'var(--accent-warm)', fontSize: '1.2rem', marginTop: '2px' }}>
+              <div className="heading-md" style={{ color: 'var(--accent)', fontSize: '1.2rem', marginTop: '2px' }}>
                 {hchoEnhancement}
               </div>
             </div>
             <div style={{ textAlign: 'center', padding: '0.5rem', background: 'var(--bg-primary)', borderRadius: '8px' }}>
               <div className="label" style={{ fontSize: '0.55rem' }}>DELHI AQI</div>
-              <div className="heading-md" style={{ color: 'var(--accent-danger)', fontSize: '1.2rem', marginTop: '2px' }}>
+              <div className="heading-md" style={{ color: 'var(--accent-light)', fontSize: '1.2rem', marginTop: '2px' }}>
                 {Math.round(receptorImpact)}
               </div>
             </div>
@@ -138,7 +138,7 @@ export function StubbleFireSimulator() {
                 className="fill"
                 style={{
                   width: `${plumeSpread}%`,
-                  background: 'linear-gradient(90deg, var(--accent-warm), var(--accent-danger))',
+                  background: 'linear-gradient(90deg, var(--accent), var(--accent-light))',
                 }}
               />
             </div>

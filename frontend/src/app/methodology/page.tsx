@@ -4,7 +4,7 @@ import React from 'react';
 import { motion } from 'framer-motion';
 import { Pipeline } from '@/components/Pipeline';
 import { NeuralNetworkViz } from '@/components/NeuralNetworkViz';
-import { NeuralPlayground } from '@/components/NeuralPlayground';
+import { SatelliteFusionArchitecture } from '@/components/SatelliteFusionArchitecture';
 import { ModelValidationChart } from '@/components/DataCharts';
 import { LiveTelemetryTicker } from '@/components/LiveTelemetryTicker';
 import { SpotlightCard } from '@/components/reactbits/SpotlightCard';
@@ -44,11 +44,7 @@ export default function MethodologyPage() {
 
       {/* Header */}
       <div className="page-header">
-        <div style={{ display: 'flex', alignItems: 'center', gap: '0.75rem', flexWrap: 'wrap' }}>
-          <GlassBadge variant="cyan">Dual Cross-Validation</GlassBadge>
-          <GlassBadge variant="indigo">Random-CV vs Spatial-CV</GlassBadge>
-          <GlassBadge variant="emerald">161 CPCB Stations</GlassBadge>
-        </div>
+        
         <h1 className="heading-lg gradient-text" style={{ marginTop: '0.65rem' }}>
           Scientific{' '}
           <span className="gradient-text">
@@ -73,13 +69,12 @@ export default function MethodologyPage() {
 
       {/* Interactive Neural Network Playground */}
       <section>
-        <div className="label" style={{ color: 'var(--accent-indigo)' }}>INTERACTIVE NEURAL SIMULATOR</div>
-        <h2 className="heading-md gradient-text-indigo" style={{ paddingBottom: '0.2rem' }}>Live Neural Network Simulator.</h2>
-        <p className="body-md" style={{ maxWidth: '680px', marginTop: '0.5rem', marginBottom: '1.25rem' }}>
-          Simulate a real-time Multi-Layer Perceptron (MLP) neural network right in your browser!
-          Toggle input features (X₁, X₂, X₁², X₂², sin(X₁)), modify hidden layer topology, adjust learning rate, and watch the 2D decision boundary train live.
-        </p>
-        <NeuralPlayground />
+        <div className="label" style={{ color: 'var(--accent)', marginBottom: '0.5rem' }}>DATA FUSION</div>
+          <h2 className="heading-lg gradient-text" style={{ paddingBottom: '0.2rem' }}>Multimodal AI Architecture.</h2>
+          <p className="body-md" style={{ maxWidth: '700px', marginTop: '0.5rem', marginBottom: '2rem' }}>
+            We combine high-resolution satellite imagery with surface meteorology, processed through a deep CNN-LSTM network to estimate surface-level air quality.
+          </p>
+        <SatelliteFusionArchitecture />
       </section>
 
       <div className="section-divider" />
@@ -115,7 +110,7 @@ export default function MethodologyPage() {
               gap: '1rem',
               padding: '0.85rem 1.4rem',
               borderBottom: '1px solid var(--glass-border)',
-              background: 'rgba(255, 255, 255, 0.85)',
+              background: 'rgba(124, 58, 237, 0.08)',
             }}>
               {['Dataset', 'Variable', 'Resolution', 'Source'].map((h) => (
                 <span key={h} className="mono" style={{ fontSize: '0.65rem', color: 'var(--text-3)', letterSpacing: '0.1em', textTransform: 'uppercase' }}>
@@ -176,7 +171,7 @@ export default function MethodologyPage() {
               gap: '1rem',
               padding: '0.85rem 1.4rem',
               borderBottom: '1px solid var(--glass-border)',
-              background: 'rgba(255, 255, 255, 0.85)',
+              background: 'rgba(124, 58, 237, 0.08)',
             }}>
               {['Pollutant', 'Random-CV R²', 'Spatial-CV R²', 'RMSE'].map((h) => (
                 <span key={h} className="mono" style={{ fontSize: '0.65rem', color: 'var(--text-3)', letterSpacing: '0.1em', textTransform: 'uppercase' }}>
@@ -203,12 +198,12 @@ export default function MethodologyPage() {
                 }}
               >
                 <span className="heading-sm" style={{ color: 'var(--accent)', fontSize: '0.95rem' }}>{v.pollutant}</span>
-                <span style={{ fontFamily: 'var(--font-heading)', fontWeight: 700, color: v.randomR2 >= 0.6 ? 'var(--accent-success)' : 'var(--text-1)' }}>
+                <span style={{ fontFamily: 'var(--font-heading)', fontWeight: 700, color: v.randomR2 >= 0.6 ? 'var(--accent-light)' : 'var(--text-1)' }}>
                   {v.randomR2.toFixed(2)}
                 </span>
                 <span style={{
                   fontFamily: 'var(--font-heading)', fontWeight: 700,
-                  color: v.spatialR2 < 0 ? 'var(--accent-danger)' : v.spatialR2 < 0.1 ? 'var(--accent-warm)' : 'var(--accent-success)',
+                  color: v.spatialR2 < 0 ? 'var(--text-2)' : v.spatialR2 < 0.1 ? 'var(--text-1)' : 'var(--accent-light)',
                 }}>
                   {v.spatialR2.toFixed(2)}
                 </span>

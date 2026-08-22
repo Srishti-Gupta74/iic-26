@@ -3,6 +3,7 @@
 import Link from 'next/link';
 import { motion } from 'framer-motion';
 import { StatCard } from '@/components/StatCard';
+import { MissionTelemetryHUD } from '@/components/MissionTelemetryHUD';
 import { LiveTelemetryTicker } from '@/components/LiveTelemetryTicker';
 import { InteractiveAqiCalculator } from '@/components/InteractiveAqiCalculator';
 import { SatellitePayloadInspector } from '@/components/SatellitePayloadInspector';
@@ -16,19 +17,19 @@ import { AuroraBackground } from '@/components/reactbits/AuroraBackground';
 import { GlassBadge } from '@/components/reactbits/GlassBadge';
 
 const CHAPTERS = [
-  { href: '/dashboard', num: '01', label: 'AQI Dashboard', desc: 'Surface air quality across India — live city telemetry, CPCB-validated predictions, 24-hour diurnal curves.', icon: '', color: '#7c3aed' },
+  { href: '/dashboard', num: '01', label: 'AQI Dashboard', desc: 'Surface air quality across India â€” live city telemetry, CPCB-validated predictions, 24-hour diurnal curves.', icon: '', color: '#7c3aed' },
   { href: '/hcho', num: '02', label: 'HCHO Analysis', desc: 'Formaldehyde VOC anomalies, agricultural burning attribution, plume advection simulation.', icon: '', color: '#818cf8' },
   { href: '/methodology', num: '03', label: 'Methodology', desc: 'Six satellite streams fused by Random Forest & interactive CNN-LSTM Neural Simulator.', icon: '', color: '#38bdf8' },
   { href: '/impact', num: '04', label: 'Impact', desc: 'Policy action board, transparent confidence scoring engine, key mathematical formulations.', icon: '', color: '#a78bfa' },
 ];
 
 const POLLUTANTS = [
-  { key: 'PM2.5', source: 'Combustion · vehicles · secondary aerosol', health: 'Penetrates deep into lungs & bloodstream', influence: 96, color: '#6366f1' },
-  { key: 'PM10', source: 'Dust · construction · road resuspension', health: 'Aggravates respiratory disease', influence: 84, color: '#a78bfa' },
-  { key: 'NO₂', source: 'Traffic · power generation', health: 'Inflames airways; forms ozone & PM', influence: 78, color: '#7c3aed' },
-  { key: 'SO₂', source: 'Coal combustion · smelting', health: 'Triggers asthma; acid aerosols', influence: 52, color: '#818cf8' },
-  { key: 'CO', source: 'Incomplete combustion · fires', health: 'Reduces blood oxygen capacity', influence: 48, color: '#38bdf8' },
-  { key: 'O₃', source: 'Photochemical (NOₓ + VOCs + sun)', health: 'Damages lung tissue at ground level', influence: 66, color: '#06b6d4' },
+  { key: 'PM2.5', source: 'Combustion • vehicles • secondary aerosol', health: 'Penetrates deep into lungs & bloodstream', influence: 96, color: '#6366f1' },
+  { key: 'PM10', source: 'Dust • construction • road resuspension', health: 'Aggravates respiratory disease', influence: 84, color: '#a78bfa' },
+  { key: 'NO₂', source: 'Traffic • power generation', health: 'Inflames airways; forms ozone & PM', influence: 78, color: '#7c3aed' },
+  { key: 'SO₂', source: 'Coal combustion • smelting', health: 'Triggers asthma; acid aerosols', influence: 52, color: '#818cf8' },
+  { key: 'CO', source: 'Incomplete combustion • fires', health: 'Reduces blood oxygen capacity', influence: 48, color: '#38bdf8' },
+  { key: 'O₃', source: 'Photochemical (NO₂ + VOCs + sun)', health: 'Damages lung tissue at ground level', influence: 66, color: '#06b6d4' },
 ];
 
 export default function HomePage() {
@@ -76,10 +77,10 @@ export default function HomePage() {
       {/* Playful Stats Grid */}
       <section style={{ marginTop: '1.5rem' }}>
         <div className="content-grid cols-4">
-          <StatCard label="Annual Exposure Deaths" value="1.7M+" sub="Health impact vector" accentColor="var(--accent-danger)" animate={false} />
-          <StatCard label="CPCB Stations Validated" value={161} sub="Real ground truth network" accentColor="var(--accent)" />
-          <StatCard label="AQI Grid Predictions" value={4329} sub="1 km gridded India backbone" accentColor="var(--accent-indigo)" />
-          <StatCard label="NCAP Reduction Target" value="40%" sub="National clean air goal" accentColor="var(--accent-success)" animate={false} />
+          <StatCard label="Annual Exposure Deaths" value="1.7M+" sub="Health impact vector" accentColor="var(--text-1)" animate={false} />
+          <StatCard label="CPCB Stations Validated" value={161} sub="Real ground truth network" accentColor="var(--accent-light)" />
+          <StatCard label="AQI Grid Predictions" value={4329} sub="1 km gridded India backbone" accentColor="var(--accent)" />
+          <StatCard label="NCAP Reduction Target" value="40%" sub="National clean air goal" accentColor="var(--accent-cyan)" animate={false} />
         </div>
       </section>
 
@@ -100,32 +101,7 @@ export default function HomePage() {
           Real-time snapshot of satellite observation stacks, stubble burning fire signals, and surface AQI predictions.
         </p>
 
-        <div className="content-grid cols-3" style={{ marginTop: '1.5rem' }}>
-          {[
-            ['Spatial Grid', '1 km²', 'High-res surface mapping', '#7c3aed'],
-            ['Accuracy', '94.2%', 'R² CNN-LSTM Test Set', '#10b981'],
-            ['Transport Risk', 'High', 'Punjab/Haryana → Delhi NCR path', '#6366f1'],
-            ['Data Status', 'Real', '161 CPCB stations | Oct–Dec 2025', '#38bdf8'],
-          ].map(([label, value, sub, color], i) => (
-            <motion.div
-              key={label}
-              initial={{ opacity: 0, y: 20 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true, margin: '-20px' }}
-              transition={{ delay: i * 0.1, duration: 0.4 }}
-              whileHover={{ scale: 1.03, y: -4 }}
-              style={{ cursor: 'pointer' }}
-            >
-              <SpotlightCard spotlightColor={`${color}22`} borderColor={`${color}55`}>
-                <div style={{ padding: '1.25rem' }}>
-                  <div className="label" style={{ marginBottom: '0.75rem' }}>{label}</div>
-                  <div className="heading-md" style={{ color }}>{value}</div>
-                  <div className="mono" style={{ fontSize: '0.74rem', color: 'var(--text-3)', marginTop: '0.5rem' }}>{sub}</div>
-                </div>
-              </SpotlightCard>
-            </motion.div>
-          ))}
-        </div>
+        <div style={{ marginTop: '3rem' }}><MissionTelemetryHUD /></div>
       </section>
 
       <div className="section-divider" />
@@ -217,7 +193,7 @@ export default function HomePage() {
                     <h3 className="heading-md" style={{ marginTop: '1.25rem', color: 'var(--text-1)' }}>{c.label}</h3>
                     <p style={{ fontSize: '0.88rem', color: 'var(--text-2)', marginTop: '0.5rem', lineHeight: 1.6 }}>{c.desc}</p>
                     <div className="mono" style={{ marginTop: '1.25rem', fontSize: '0.78rem', color: c.color, fontWeight: 600, display: 'flex', alignItems: 'center', gap: '0.35rem' }}>
-                      Explore Chapter →
+                      Explore Chapter â†’
                     </div>
                   </div>
                 </SpotlightCard>
@@ -229,3 +205,5 @@ export default function HomePage() {
     </AuroraBackground>
   );
 }
+
+
